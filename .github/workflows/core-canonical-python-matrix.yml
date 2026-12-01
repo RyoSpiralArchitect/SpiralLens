@@ -416,6 +416,13 @@ jobs:
           c1c3ff90c70a312d2d9790ea275a9a1842dc84f33c55b45436d82b2041b6138b tests/test_p4_bounded_reference_v0_1.py
           a6e22a64229b1a5ef1286591e99ff03da3f35367dc72ea27e0621a5ee2bc30ce tests/test_p4_bounded_observation_v0_1.py
           a4457c805499d8ac5d7da19cfb260ec685c7144f84dfcc961f989e337f123427 tests/test_p4_bounded_observation_runner_v0_1.py
+          f62a411dc298e1a8d09fc3578653f99db004db479bea9226962160f87b6b082d docs/P4_RAW_PROBE_PLAN.md
+          48a6dd1fe80f2225c1bffa5c51aa11e6aa8e1192be84f359e9d1381ee6149eba scripts/p4_raw_probe/bounds.py
+          da192cfc831adf63baafb04b3b42af85ddddd00acb1327f130e1814e7105846c scripts/p4_raw_probe/panel.py
+          909d793d28aba7313c98da047d148585d753134e589f79279820c4f265d620f9 scripts/p4_raw_probe/transfer.py
+          3969a2fc71e0c491e5ec9ee86f8f85949c2cd4afd59dfc1e372e2414059310b5 tests/test_p4_raw_probe_bounds.py
+          faf76ef05465c2159a70541e4d40178279d9cd65c1cea50293e98c4b84e992d3 tests/test_p4_raw_probe_panel.py
+          bab7b0edf0f6fd2b2612a07af3d31db2db8ffc365a60af5bb39e9b37107d9c2e tests/test_p4_raw_probe_transfer.py
           EOF
           source_library_tests=()
           neutral_library_tests=()
