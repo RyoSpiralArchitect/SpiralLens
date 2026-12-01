@@ -1019,6 +1019,16 @@ stress is not qualified by the new bounded moment-noise contract. Information
 geometry and known-cycle/readout controls stay in a later model-design lane;
 Fisher cost is not a common-bias correction. No model/scientific gate advances.
 
+### Raw-probe noise and witness transfer (2026-12-02)
+
+The [32-cohort panel](P4_RAW_PROBE_RESULTS.md) measured split decisions
+after Gaussian perturbations to the raw probes. At distance 0.16 and
+σ=1e-4 the nominal F2/F4 two-center counts were 31/32 and 0/32. Shared
+background shift passed the four diagonal transfer checks and caused false
+splits in both readers. The next measurement questions are the sharpness
+of the F4 covariance bound and transfer from the background channels to
+the actual subject.
+
 ## 4. What “library” means
 
 SpiralLens is not considered a library merely because it is installable.

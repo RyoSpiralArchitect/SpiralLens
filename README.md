@@ -1084,6 +1084,11 @@ not independent coverage trials or a new F2/F4 performance comparison. Wider
 witness placement tightens slope budgets, not common affine bias. Raw-probe
 noise qualification and a new independent-cohort campaign remain unrun.
 
+The [raw-probe follow-up](docs/P4_RAW_PROBE_RESULTS.md) propagates known
+Gaussian noise through the adapter and checks the fitted witness on four
+diagonal backgrounds. It reports center and separation decisions on 32
+prospective synthetic cohorts, including shifted calibration channels.
+
 ## Development install
 
 Create one virtual environment inside each worktree. Do not reuse an editable

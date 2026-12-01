@@ -2652,6 +2652,18 @@ phase, transition, holonomy, model winding, order parameter, verified core,
 digital-twin validation or authority is admitted. D7/D8, SCI-S1/S2 and the
 Pythia-160M gate are unchanged; no automation or Furnace action occurred.
 
+### 3.54 Raw Gaussian probe acquisition and background transfer (2026-12-02)
+
+The [prospective synthetic panel](P4_RAW_PROBE_RESULTS.md) completed 32
+independent cohorts. Across 8,064 paired readouts, its nominal arm included
+1,536 quadratic ranges covering both center and separation. At σ=1e-5
+the witness-only shift failed the diagonal background check in 32/32 cohorts
+per hypothesis. When the background channels shared the shift the check
+passed in 32/32 and each reader falsely split 32/32 single centers at that
+same noise level. Conditional Gaussian error propagation through the CPU
+adapter and agreement on these four blanks address separate assumptions.
+Scientific scope is synthetic Level 0.
+
 ## 4. Summary reclassification
 
 | Existing object | Retained classification | Explicitly not |
