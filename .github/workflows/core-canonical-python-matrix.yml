@@ -432,6 +432,13 @@ jobs:
           e8f8a164eccb50e2e0177e6de06007ad5b22b5c7704a07633d5cc7ff0d0588bd tests/test_p4_precision_panel.py
           c2e528b7f81a8ccd3785493dc141a5bd541a7841c9b8ff07ef3dfaee71f3fef7 tests/test_p4_precision_sharp.py
           6b8140d7b6d04af24f31c1864fba8b60bd01448752051bd9196bf0272ce46d30 tests/test_p4_precision_site.py
+          8bb0a7117e5fde12b96418abda44f7dbbd67a7472842a26d324507f88d9154a4 docs/P4_TRANSFER_FRONTIER_PLAN.md
+          12c6965c7aef2fbf5ece5be5a3b4b18edd464f079f690b76cdc09904eab36534 scripts/p4_transfer_frontier/acquire.py
+          2357ed163477b70d0fd081d7ab2156a26b6a4cdbab3a44c6a5b0ba9c9a018b92 scripts/p4_transfer_frontier/analysis.py
+          faf60fc1f7b777275cdaed01f71de4011e0f2ea51a3ec92f8f23f735ff493144 scripts/p4_transfer_frontier/panel.py
+          ee79dae8f35090464f00f5e851396085f8e38e68d14de34cbe813b3e2d61a980 tests/test_p4_transfer_acquire.py
+          9a0ef6e79308aba15c55e47f3f84087c039eb4418324fbebdfd072d06ca5cbe7 tests/test_p4_transfer_analysis.py
+          f64ed0522b19da774ccc39a8dd241eb2700c766806a9805f8a1bab3d13329e81 tests/test_p4_transfer_frontier_receipt.py
           EOF
           source_library_tests=()
           neutral_library_tests=()
