@@ -2677,6 +2677,17 @@ from 253/512 to 448/512 across noise levels. The improvement and the failure
 are conditional synthetic instrument observations; neither changes model or
 scientific authority.
 
+### 3.56 Background transfer at the F4 resolution boundary (2026-12-02)
+
+The [plan](P4_TRANSFER_FRONTIER_PLAN.md) at `1c72b99` preceded acquisition
+with `0ffd713`. In the [registered sweep](P4_TRANSFER_FRONTIER_RESULTS.md),
+the aligned forward joint count was 29/64 at σ=6e-5. When subject-off
+fully tracked calibration, it reached 41/64 at displacement 125e-6 but
+fell to 0/64 at 250e-6 despite 50/64 apparent pair detections. Both
+background checks admitted 64/64 at each of those settings. The on-channel
+budget miss in cohort 15118 is retained across all cells. This narrows a
+conditional synthetic interpretation; it does not advance any model claim.
+
 ## 4. Summary reclassification
 
 | Existing object | Retained classification | Explicitly not |

@@ -1041,6 +1041,18 @@ off-to-on background mismatch can be tolerated before the separation decision
 changes? Register a mismatch scale and retain the single and zero controls
 before drawing more cohorts. No real-model gate changes.
 
+### Background transfer through the F4 resolution band (2026-12-02)
+
+The [279-setting registered sweep](P4_TRANSFER_FRONTIER_RESULTS.md) measured
+admission and same-cohort pair/single/zero agreement separately. At σ=6e-5
+with fully following off-channel, increasing the displacement from 125e-6
+to 250e-6 increased apparent pair detections (42 to 50 of 64) while joint
+agreement fell from 41 to zero. A useful next discriminator is whether
+the *direction* of background error relative to the injected pair predicts
+the 22 gains and 10 losses seen at 125e-6. Test this with fixed geometry
+and rotated offsets under a separate registration. The current experiment
+tested one offset direction; all model gates stay unchanged.
+
 ## 4. What “library” means
 
 SpiralLens is not considered a library merely because it is installable.

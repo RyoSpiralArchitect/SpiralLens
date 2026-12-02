@@ -1095,6 +1095,12 @@ cases versus 0/64 on the same observations with the earlier bound. If a
 subject-off background shared the calibration offset, the sharper bound
 also increased false splits. The paired controls measure both effects.
 
+The [paired background-drift sweep](docs/P4_TRANSFER_FRONTIER_RESULTS.md)
+locates a resolution boundary at distance 0.16. At σ=6e-5 a fully shared
+shift made the instrument split 64/64 injected pairs **and** 64/64 singles.
+The [full grid](docs/data/p4_transfer_frontier_cells.csv) distinguishes
+apparent detections, control-qualified decisions and withheld results.
+
 ## Development install
 
 Create one virtual environment inside each worktree. Do not reuse an editable
