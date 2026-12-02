@@ -423,6 +423,15 @@ jobs:
           3969a2fc71e0c491e5ec9ee86f8f85949c2cd4afd59dfc1e372e2414059310b5 tests/test_p4_raw_probe_bounds.py
           faf76ef05465c2159a70541e4d40178279d9cd65c1cea50293e98c4b84e992d3 tests/test_p4_raw_probe_panel.py
           bab7b0edf0f6fd2b2612a07af3d31db2db8ffc365a60af5bb39e9b37107d9c2e tests/test_p4_raw_probe_transfer.py
+          8712a5bd86ead999c00228d0707cd6a0482e25d5d02f10f92c076fec3b33c6b4 docs/P4_PRECISION_CALIBRATION_PLAN.md
+          79254ef577da8af008176678a74b5cd26ab02348bc0e1399d90483ef078de96f scripts/p4_precision_calibration/analysis.py
+          8ecc99d593b287367f254e16c9806e371494df476b23b76ff02b298630237a8e scripts/p4_precision_calibration/panel.py
+          9e24b5c478827f5b495e11d93f303d9157f1817dead6c0f4dcdf986450c458d2 scripts/p4_precision_calibration/sharp.py
+          8921c74d98754f7fc43450042a8f75b82d95c3d720fc04f4768151074420221a scripts/p4_precision_calibration/site.py
+          ce0fea9deb4374b907d47d1c37aca50f5fa7224e526b7206a3e652b787f3eee0 tests/test_p4_precision_analysis.py
+          e8f8a164eccb50e2e0177e6de06007ad5b22b5c7704a07633d5cc7ff0d0588bd tests/test_p4_precision_panel.py
+          c2e528b7f81a8ccd3785493dc141a5bd541a7841c9b8ff07ef3dfaee71f3fef7 tests/test_p4_precision_sharp.py
+          6b8140d7b6d04af24f31c1864fba8b60bd01448752051bd9196bf0272ce46d30 tests/test_p4_precision_site.py
           EOF
           source_library_tests=()
           neutral_library_tests=()
