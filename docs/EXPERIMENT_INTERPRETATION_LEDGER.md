@@ -2664,6 +2664,19 @@ same noise level. Conditional Gaussian error propagation through the CPU
 adapter and agreement on these four blanks address separate assumptions.
 Scientific scope is synthetic Level 0.
 
+### 3.55 Paired F4 precision and site-matched background acquisition (2026-12-02)
+
+The [protocol](P4_PRECISION_CALIBRATION_PLAN.md) at `b0a1ed8` preceded
+acquisition with `2832f69`. In the [result](P4_PRECISION_CALIBRATION_RESULTS.md)
+64/64 aligned distance-0.08 pairs at σ=1e-5 newly excluded one center under
+sharp F4, but 0/64 distance-0.16 pairs at σ=1e-4 did so. At σ=1e-5 a
+representative subject-off acquisition withheld 64/64 misleading shifted
+single-center readouts. When that channel also shared the offset, 64/64
+falsely split. Under the latter mismatch sharpening increased false splits
+from 253/512 to 448/512 across noise levels. The improvement and the failure
+are conditional synthetic instrument observations; neither changes model or
+scientific authority.
+
 ## 4. Summary reclassification
 
 | Existing object | Retained classification | Explicitly not |

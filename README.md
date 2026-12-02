@@ -1089,6 +1089,12 @@ Gaussian noise through the adapter and checks the fitted witness on four
 diagonal backgrounds. It reports center and separation decisions on 32
 prospective synthetic cohorts, including shifted calibration channels.
 
+On [64 fresh cohorts](docs/P4_PRECISION_CALIBRATION_RESULTS.md), a sharper
+F4 noise bound resolved an injected distance of 0.08 at σ=1e-5 in 64/64
+cases versus 0/64 on the same observations with the earlier bound. If a
+subject-off background shared the calibration offset, the sharper bound
+also increased false splits. The paired controls measure both effects.
+
 ## Development install
 
 Create one virtual environment inside each worktree. Do not reuse an editable

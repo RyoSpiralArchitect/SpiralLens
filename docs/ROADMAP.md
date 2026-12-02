@@ -1029,6 +1029,18 @@ splits in both readers. The next measurement questions are the sharpness
 of the F4 covariance bound and transfer from the background channels to
 the actual subject.
 
+### F4 precision and subject-site transfer (2026-12-02)
+
+The [paired 64-cohort calibration](P4_PRECISION_CALIBRATION_RESULTS.md)
+separates narrower F4 intervals from improved two-center decisions.
+At distance 0.16 and σ=1e-4 the former improved while the latter did not.
+Site-matched blanks detected a calibration offset when they represented the
+subject-on background. A shared off-channel offset still passed and produced
+more false splits with the narrower bound. Next question: how large an
+off-to-on background mismatch can be tolerated before the separation decision
+changes? Register a mismatch scale and retain the single and zero controls
+before drawing more cohorts. No real-model gate changes.
+
 ## 4. What “library” means
 
 SpiralLens is not considered a library merely because it is installable.
