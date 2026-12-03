@@ -996,6 +996,72 @@ center/linear split motivates measuring both contributions. Do not merely
 increaseN/K, fit away this panel's failures, merge legacy components, or
 relax a model gate. All previous scientific gates and Level0 limits remain.
 
+### Bounded witness and observation-error prototype (2026-09-13)
+
+The [new specification](P4_BOUNDED_OBSERVATION_PLAN.md) now has a
+[local executable prototype](P4_BOUNDED_OBSERVATION_RESULTS.md). Independent
+repeats or placement changes alone cannot identify a common affine bias.
+The new lane therefore requires an explicitly bounded witness for absolute
+reference-error ranges, propagates post-adapter point-error bounds through
+the quadratic fit, and preserves unavailable support/curvature uncertainty.
+
+The 1,152 paired development readouts are not independent trials. In the
+valid-witness fixtures all192 quadratic center/separation ranges cover truth;
+a shared-bias witness violation retains48/64 separation misses and12/16
+false-two single decisions. All576 absent-witness records remain unidentified.
+Equal-cost wider witness placement halves slope-error bounds, not the constant
+bound. These checks neither validate a physical witness nor quantify real
+F2/F4 performance. Predecessor results and envelopes are unchanged.
+
+Next: raw-probe-to-moment error propagation and witness transfer checks before
+freezing a new independent-cohort campaign. The existing Gaussian probe-noise
+stress is not qualified by the new bounded moment-noise contract. Information
+geometry and known-cycle/readout controls stay in a later model-design lane;
+Fisher cost is not a common-bias correction. No model/scientific gate advances.
+
+### Raw-probe noise and witness transfer (2026-12-02)
+
+The [32-cohort panel](P4_RAW_PROBE_RESULTS.md) measured split decisions
+after Gaussian perturbations to the raw probes. At distance 0.16 and
+σ=1e-4 the nominal F2/F4 two-center counts were 31/32 and 0/32. Shared
+background shift passed the four diagonal transfer checks and caused false
+splits in both readers. The next measurement questions are the sharpness
+of the F4 covariance bound and transfer from the background channels to
+the actual subject.
+
+### F4 precision and subject-site transfer (2026-12-02)
+
+The [paired 64-cohort calibration](P4_PRECISION_CALIBRATION_RESULTS.md)
+separates narrower F4 intervals from improved two-center decisions.
+At distance 0.16 and σ=1e-4 the former improved while the latter did not.
+Site-matched blanks detected a calibration offset when they represented the
+subject-on background. A shared off-channel offset still passed and produced
+more false splits with the narrower bound. Next question: how large an
+off-to-on background mismatch can be tolerated before the separation decision
+changes? Register a mismatch scale and retain the single and zero controls
+before drawing more cohorts. No real-model gate changes.
+
+### Background transfer through the F4 resolution band (2026-12-02)
+
+The [279-setting registered sweep](P4_TRANSFER_FRONTIER_RESULTS.md) measured
+admission and same-cohort pair/single/zero agreement separately. At σ=6e-5
+with fully following off-channel, increasing the displacement from 125e-6
+to 250e-6 increased apparent pair detections (42 to 50 of 64) while joint
+agreement fell from 41 to zero. A useful next discriminator is whether
+the *direction* of background error relative to the injected pair predicts
+the 22 gains and 10 losses seen at 125e-6. Test this with fixed geometry
+and rotated offsets under a separate registration. The current experiment
+tested one offset direction; all model gates stay unchanged.
+
+### Rotating the common background shift (2026-12-03)
+
+The [fixed-amplitude orientation test](P4_ORIENTATION_RESULTS.md) distinguishes
+changes in apparent separation from failures of the companion zero control.
+The direction predicted 27/27 forward joint gains and 4/6 losses at the
+fixed laboratory angle in fresh cohorts. The integrated calibration closes
+this synthetic direction test. Using unknown orientation or obtaining a
+physically independent background would require new evidence.
+
 ## 4. What “library” means
 
 SpiralLens is not considered a library merely because it is installable.

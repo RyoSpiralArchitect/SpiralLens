@@ -1076,6 +1076,37 @@ The345,856 primary,25,088 stress and1,664 paired full-grid records remain
 separate. GreaterN improves the conditional curve estimate, not per-case
 calibration or scientific authority; legacy local-loop limits remain intact.
 
+The [bounded-observation successor](docs/P4_BOUNDED_OBSERVATION_RESULTS.md)
+adds an explicitly conditional independent-witness budget and post-adapter
+moment-error propagation. Its 1,152 paired local development readouts preserve
+missing witness support and the deliberately shared-bias blind spot; they are
+not independent coverage trials or a new F2/F4 performance comparison. Wider
+witness placement tightens slope budgets, not common affine bias. Raw-probe
+noise qualification and a new independent-cohort campaign remain unrun.
+
+The [raw-probe follow-up](docs/P4_RAW_PROBE_RESULTS.md) propagates known
+Gaussian noise through the adapter and checks the fitted witness on four
+diagonal backgrounds. It reports center and separation decisions on 32
+prospective synthetic cohorts, including shifted calibration channels.
+
+On [64 fresh cohorts](docs/P4_PRECISION_CALIBRATION_RESULTS.md), a sharper
+F4 noise bound resolved an injected distance of 0.08 at σ=1e-5 in 64/64
+cases versus 0/64 on the same observations with the earlier bound. If a
+subject-off background shared the calibration offset, the sharper bound
+also increased false splits. The paired controls measure both effects.
+
+The [paired background-drift sweep](docs/P4_TRANSFER_FRONTIER_RESULTS.md)
+locates a resolution boundary at distance 0.16. At σ=6e-5 a fully shared
+shift made the instrument split 64/64 injected pairs **and** 64/64 singles.
+The [full grid](docs/data/p4_transfer_frontier_cells.csv) distinguishes
+apparent detections, control-qualified decisions and withheld results.
+
+The [registered direction test](docs/P4_ORIENTATION_RESULTS.md) held the
+offset magnitude fixed and rotated its direction on 64 new synthetic cohorts.
+Forward pairs passed with all controls in 58/64 aligned and 0/64 opposed
+cases. At the fixed lab angle the forecast matched 27/27 gains and 4/6
+losses among cohorts that switched. The two errors involved the zero control.
+
 ## Development install
 
 Create one virtual environment inside each worktree. Do not reuse an editable

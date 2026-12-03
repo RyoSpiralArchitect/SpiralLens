@@ -2622,6 +2622,81 @@ holonomy, model winding, order parameter, verified core, digital-twin
 validation or scientific authority is admitted. D7/D8, SCI-S1/S2 and
 Pythia-160M gates are unchanged.
 
+### 3.53 Bounded witness and noisy moment-field development (2026-09-13)
+
+The [successor specification](P4_BOUNDED_OBSERVATION_PLAN.md) was committed
+before its deterministic fixtures. It distinguishes relative channel
+agreement from an independently bounded witness assumption and propagates
+declared moment-space norm errors into polynomial/center/separation disks.
+No truth-derived correction or retrospective enlargement of #122 is used.
+
+The [local controls](P4_BOUNDED_OBSERVATION_RESULTS.md) retain1,152 paired
+readouts using development geometry7, not an independent-cohort campaign.
+Valid-witness cases cover192/192 quadratic center/separation values, with
+zero false-two decisions among48 singles. Deliberately sharing constant bias
+with the witness invalidates all144 witness contracts, produces48/64
+separation misses and12/16 false-two single decisions, while midpoint coverage
+still holds. All576 missing-witness cases have unavailable absolute ranges.
+Missing witness-coverage scores are null, not contract failures.
+
+Both placements use equal point-error budgets. Wider placement halves slope
+row radii but leaves constant error unchanged; this is a propagation-law
+check, not a measured general gain. F2/F4 share bounded post-adapter draws,
+so no comparative hypothesis ranking is inferred. The185 new tests and exact
+report regeneration establish local implementation behavior only.
+
+Qualification for raw-probe Gaussian error, physical witness independence,
+and transfer bias remains pending; new independent coverage evaluation and
+model deployment have not run. Old loop scores and all #122 failures are unchanged. No
+phase, transition, holonomy, model winding, order parameter, verified core,
+digital-twin validation or authority is admitted. D7/D8, SCI-S1/S2 and the
+Pythia-160M gate are unchanged; no automation or Furnace action occurred.
+
+### 3.54 Raw Gaussian probe acquisition and background transfer (2026-12-02)
+
+The [prospective synthetic panel](P4_RAW_PROBE_RESULTS.md) completed 32
+independent cohorts. Across 8,064 paired readouts, its nominal arm included
+1,536 quadratic ranges covering both center and separation. At σ=1e-5
+the witness-only shift failed the diagonal background check in 32/32 cohorts
+per hypothesis. When the background channels shared the shift the check
+passed in 32/32 and each reader falsely split 32/32 single centers at that
+same noise level. Conditional Gaussian error propagation through the CPU
+adapter and agreement on these four blanks address separate assumptions.
+Scientific scope is synthetic Level 0.
+
+### 3.55 Paired F4 precision and site-matched background acquisition (2026-12-02)
+
+The [protocol](P4_PRECISION_CALIBRATION_PLAN.md) at `b0a1ed8` preceded
+acquisition with `2832f69`. In the [result](P4_PRECISION_CALIBRATION_RESULTS.md)
+64/64 aligned distance-0.08 pairs at σ=1e-5 newly excluded one center under
+sharp F4, but 0/64 distance-0.16 pairs at σ=1e-4 did so. At σ=1e-5 a
+representative subject-off acquisition withheld 64/64 misleading shifted
+single-center readouts. When that channel also shared the offset, 64/64
+falsely split. Under the latter mismatch sharpening increased false splits
+from 253/512 to 448/512 across noise levels. The improvement and the failure
+are conditional synthetic instrument observations; neither changes model or
+scientific authority.
+
+### 3.56 Background transfer at the F4 resolution boundary (2026-12-02)
+
+The [plan](P4_TRANSFER_FRONTIER_PLAN.md) at `1c72b99` preceded acquisition
+with `0ffd713`. In the [registered sweep](P4_TRANSFER_FRONTIER_RESULTS.md),
+the aligned forward joint count was 29/64 at σ=6e-5. When subject-off
+fully tracked calibration, it reached 41/64 at displacement 125e-6 but
+fell to 0/64 at 250e-6 despite 50/64 apparent pair detections. Both
+background checks admitted 64/64 at each of those settings. The on-channel
+budget miss in cohort 15118 is retained across all cells. This narrows a
+conditional synthetic interpretation; it does not advance any model claim.
+
+### 3.57 Directional calibration at fixed background amplitude (2026-12-03)
+
+The [plan](P4_ORIENTATION_PLAN.md) at `3de707a` preceded acquisition with
+`0f2dd33`. The [new 64-cohort test](P4_ORIENTATION_RESULTS.md) observed
+58 forward joint gains and no losses from opposed to aligned offset. At a
+fixed laboratory angle the sign matched 27/27 gains and 4/6 losses; the
+remaining 31 did not change joint status. This uses known synthetic angles
+and retains zero-control failures. No model claim or gate changes.
+
 ## 4. Summary reclassification
 
 | Existing object | Retained classification | Explicitly not |
