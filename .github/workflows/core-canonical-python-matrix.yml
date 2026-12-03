@@ -439,6 +439,13 @@ jobs:
           ee79dae8f35090464f00f5e851396085f8e38e68d14de34cbe813b3e2d61a980 tests/test_p4_transfer_acquire.py
           9a0ef6e79308aba15c55e47f3f84087c039eb4418324fbebdfd072d06ca5cbe7 tests/test_p4_transfer_analysis.py
           f64ed0522b19da774ccc39a8dd241eb2700c766806a9805f8a1bab3d13329e81 tests/test_p4_transfer_frontier_receipt.py
+          2860bbfd8d7fbe305540b70012e32c6cb9f2df42608f47eb6bceee8768d880c2 docs/P4_ORIENTATION_PLAN.md
+          4aecb23a4dac68991d0fd2430dabe40f4fb750b4b6339eb630efd3718e0e5d3b scripts/p4_orientation/acquire.py
+          d7982907ab8574bf77fe5b4d5319fc21e0e0f8622d6b3c68f886d006cac60e96 scripts/p4_orientation/analysis.py
+          3b7232eb301e72d8eba9b1b2db1c41f47869a9437d3e8e1711390321b94851d2 scripts/p4_orientation/panel.py
+          8007a5abb52eb8ffecfb28424351afd51e61975f5c40fdeddbd72220332bf982 tests/test_p4_orientation_acquire.py
+          2fa72eeebfdeca74495c2e7f92aff35f8fce6fa2aee86b3b5cbab94c5eed2be0 tests/test_p4_orientation_analysis.py
+          30e551260edad24f8c68d81b232388d6353c63636d81c676f9f0781bd5318c93 tests/test_p4_orientation_receipt.py
           EOF
           source_library_tests=()
           neutral_library_tests=()
