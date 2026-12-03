@@ -1053,6 +1053,15 @@ the 22 gains and 10 losses seen at 125e-6. Test this with fixed geometry
 and rotated offsets under a separate registration. The current experiment
 tested one offset direction; all model gates stay unchanged.
 
+### Rotating the common background shift (2026-12-03)
+
+The [fixed-amplitude orientation test](P4_ORIENTATION_RESULTS.md) distinguishes
+changes in apparent separation from failures of the companion zero control.
+The direction predicted 27/27 forward joint gains and 4/6 losses at the
+fixed laboratory angle in fresh cohorts. The integrated calibration closes
+this synthetic direction test. Using unknown orientation or obtaining a
+physically independent background would require new evidence.
+
 ## 4. What “library” means
 
 SpiralLens is not considered a library merely because it is installable.

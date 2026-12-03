@@ -2688,6 +2688,15 @@ background checks admitted 64/64 at each of those settings. The on-channel
 budget miss in cohort 15118 is retained across all cells. This narrows a
 conditional synthetic interpretation; it does not advance any model claim.
 
+### 3.57 Directional calibration at fixed background amplitude (2026-12-03)
+
+The [plan](P4_ORIENTATION_PLAN.md) at `3de707a` preceded acquisition with
+`0f2dd33`. The [new 64-cohort test](P4_ORIENTATION_RESULTS.md) observed
+58 forward joint gains and no losses from opposed to aligned offset. At a
+fixed laboratory angle the sign matched 27/27 gains and 4/6 losses; the
+remaining 31 did not change joint status. This uses known synthetic angles
+and retains zero-control failures. No model claim or gate changes.
+
 ## 4. Summary reclassification
 
 | Existing object | Retained classification | Explicitly not |

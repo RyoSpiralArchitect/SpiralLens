@@ -1101,6 +1101,12 @@ shift made the instrument split 64/64 injected pairs **and** 64/64 singles.
 The [full grid](docs/data/p4_transfer_frontier_cells.csv) distinguishes
 apparent detections, control-qualified decisions and withheld results.
 
+The [registered direction test](docs/P4_ORIENTATION_RESULTS.md) held the
+offset magnitude fixed and rotated its direction on 64 new synthetic cohorts.
+Forward pairs passed with all controls in 58/64 aligned and 0/64 opposed
+cases. At the fixed lab angle the forecast matched 27/27 gains and 4/6
+losses among cohorts that switched. The two errors involved the zero control.
+
 ## Development install
 
 Create one virtual environment inside each worktree. Do not reuse an editable
