@@ -28,7 +28,10 @@ def test_committed_campaign_is_bound_and_retallies():
         assert sha256((folder / name).read_bytes()).hexdigest() == digest
     inputs = json.loads((folder / "inputs.json").read_bytes())
     assert inputs["cohorts"] == list(panel.COHORTS)
-    assert inputs["sources"] == panel.sources()
+    # The inputs bytes are bound above. Do not compare the archived source
+    # digests to today's src/ tree; provenance is checked against the Git
+    # objects at the acquisition commit, separately from retallying records.
+    assert inputs["sources"][panel.PLAN] == panel.PLAN_SHA
     assert inputs["scientific_authority"] is False
     blocks = gzip.decompress((folder / "cohorts.jsonl.gz").read_bytes()).splitlines()
     rows = []

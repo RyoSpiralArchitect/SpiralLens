@@ -83,7 +83,13 @@ SciPy 1.18.1 on macOS arm64. From the repository root:
 ```sh
 PYTHONPATH=src:scripts .venv/bin/python -m p4_orientation.panel --verify docs/data/p4_orientation
 .venv/bin/python -m pytest -q tests/test_p4_orientation_published.py
+.venv/bin/python -I -B .github/scripts/check_p4_orientation_sources.py
 ```
+
+Exact regeneration requires the acquisition sources. Independently of changes
+to the current source tree, the published-record test verifies artifact bytes
+and retallies the saved rows; the last command verifies all 233 source hashes
+against Git objects from the acquisition commit (requires that Git history).
 
 The registered sample is 64 independent synthetic cohorts, not 640 or 2,560
 independent replications. The angle is known in the generator, not inferred
