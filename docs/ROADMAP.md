@@ -1062,6 +1062,17 @@ fixed laboratory angle in fresh cohorts. The integrated calibration closes
 this synthetic direction test. Using unknown orientation or obtaining a
 physically independent background would require new evidence.
 
+### Blind orientation, known commanded shift (2026-12-04)
+
+The [independent pilot](P4_BLIND_DIRECTION_RESULTS.md) separated two
+questions: the measured point sign matched most joint switches; its
+registered interval never called a loss and failed the primary criterion.
+All 32 unresolved evaluation zeros excluded zero only in the constant
+coefficient. A next experiment could preregister a direct bound on the
+signed coefficient projection and compare it with the current bound on
+fresh draws, keeping the zero control and the two directional denominators.
+That alternative and unknown real-model background shifts are untested.
+
 ## 4. What “library” means
 
 SpiralLens is not considered a library merely because it is installable.
