@@ -2720,6 +2720,17 @@ zeros and one false split under the negative command remain in the records.
 The constant-disk floor is a post-hoc instrument diagnostic; no scientific
 or model authority changed.
 
+### 3.60 Splitting and remeasuring the constant budget (2026-12-04)
+
+The [four-arm registration](P4_CONSTANT_REPEAT_PLAN.md) at `295176e`
+preceded source freeze `883ecae`, forecast seal `3d35bc2` and the
+[independent evaluation](P4_CONSTANT_REPEAT_RESULTS.md) at `5c90b05`.
+Combined repeats correctly called 6/33 losses (base 0/33), but wrong
+directions increased from 5 to 10. The new correct losses were pair-only;
+the additional errors were zero-only. Primary **not_supported**; secondary
+arm comparisons do not promote it. Synthetic repeat assumptions do not
+establish physically independent background calibration or any model result.
+
 ## 4. Summary reclassification
 
 | Existing object | Retained classification | Explicitly not |

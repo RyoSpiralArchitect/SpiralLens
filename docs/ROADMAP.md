@@ -1083,6 +1083,16 @@ is independent calibration of the constant term after separating its
 on-channel and reference uncertainty contributions. Real-model shifts and
 that new calibration remain untested.
 
+### Measuring the constant independently (2026-12-04)
+
+The [four-arm synthetic repeat](P4_CONSTANT_REPEAT_RESULTS.md) found that
+the subject fit contributed a median 63.64% of the baseline constant-radius
+budget. Repeating both sides correctly called six pair losses, but added
+five wrong directions on joint losses caused solely by the zero control.
+The next distinct question is whether zero-control survival can itself be
+forecast from an independent pilot without dropping those cases or changing
+the final joint decision. No such predictor or model run has been tested.
+
 ## 4. What “library” means
 
 SpiralLens is not considered a library merely because it is installable.
