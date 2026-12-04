@@ -85,6 +85,9 @@ jobs:
       - name: Check orientation inputs against the historical acquisition commit
         run: python -I -B .github/scripts/check_p4_orientation_sources.py
 
+      - name: Check blind pilot chronology against the registered source and sealed forecast commits
+        run: python -I -B .github/scripts/check_p4_blind_direction_sources.py
+
       - name: Build and inspect the direct wheel
         env:
           EXPECTED_PYTHON: ${{ matrix.python }}
@@ -450,6 +453,16 @@ jobs:
           8007a5abb52eb8ffecfb28424351afd51e61975f5c40fdeddbd72220332bf982 tests/test_p4_orientation_acquire.py
           2fa72eeebfdeca74495c2e7f92aff35f8fce6fa2aee86b3b5cbab94c5eed2be0 tests/test_p4_orientation_analysis.py
           30e551260edad24f8c68d81b232388d6353c63636d81c676f9f0781bd5318c93 tests/test_p4_orientation_receipt.py
+          5b33ebca154925425bb7ea0ed3f55c9624f5eb7e51e7a1f6ff5ad34a9383bb2f docs/P4_BLIND_DIRECTION_PLAN.md
+          57cfec18370b225474850804890eed3115e8dfefbfa0a10708773c3714543486 scripts/p4_blind_forecast/acquire.py
+          5b82bb8f01bde81cd046da01c35c0f3f6f540bcfe44399320c47364f80658a86 scripts/p4_blind_forecast/analysis.py
+          dc84f502c33f00f507d796752b03221172c8623e96da44cf7276fa9999794ab2 scripts/p4_blind_forecast/panel.py
+          14c4d5cb07d0a0efc5570d75394e6312aa9e59eb2539110e22f6b6c498702b76 scripts/p4_blind_forecast/predict.py
+          a1ac0e5d0d0771110fab827b4aebb47e19701dfc6fe241ee9b52a8ee6e1c6c0a tests/test_p4_blind_forecast_acquire.py
+          fa4e11b5b6414a2b863df96401fcaaf55ed45380dd193a2ba8480616b83f26fd tests/test_p4_blind_forecast_analysis.py
+          58cb659a3a388c2d720cf0153087a272337ab8533baa8e4ef20bc590c9cf01db tests/test_p4_blind_forecast_panel.py
+          d9c94b10ab46fd35eabfafbef3648a2892c520a09c2fc603c09c7c1912d0aef3 tests/test_p4_blind_forecast_predict.py
+          84431edd3df9f03bca012a1478f45d04b2dd79b93d02bc95d679a20288b4ed3f tests/test_p4_blind_forecast_published.py
           EOF
           source_library_tests=()
           neutral_library_tests=()
