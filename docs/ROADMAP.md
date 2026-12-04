@@ -1073,6 +1073,16 @@ signed coefficient projection and compare it with the current bound on
 fresh draws, keeping the zero control and the two directional denominators.
 That alternative and unknown real-model background shifts are untested.
 
+### Directional projection on fresh synthetic subjects (2026-12-04)
+
+The [registered comparison](P4_DIRECTION_PROJECTION_RESULTS.md) now tests
+that directional alternative: four additional correct gain calls, no new
+wrong directions, but still 0/30 losses called. The constant disk alone
+prevented a guaranteed negative sign on all 30 losses. A useful next comparison
+is independent calibration of the constant term after separating its
+on-channel and reference uncertainty contributions. Real-model shifts and
+that new calibration remain untested.
+
 ## 4. What “library” means
 
 SpiralLens is not considered a library merely because it is installable.

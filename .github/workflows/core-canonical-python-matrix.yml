@@ -88,6 +88,9 @@ jobs:
       - name: Check blind pilot chronology against the registered source and sealed forecast commits
         run: python -I -B .github/scripts/check_p4_blind_direction_sources.py
 
+      - name: Check paired projection forecasts were sealed before the shared evaluation
+        run: python -I -B .github/scripts/check_p4_blind_direction_sources.py --projection
+
       - name: Build and inspect the direct wheel
         env:
           EXPECTED_PYTHON: ${{ matrix.python }}
@@ -463,6 +466,14 @@ jobs:
           58cb659a3a388c2d720cf0153087a272337ab8533baa8e4ef20bc590c9cf01db tests/test_p4_blind_forecast_panel.py
           d9c94b10ab46fd35eabfafbef3648a2892c520a09c2fc603c09c7c1912d0aef3 tests/test_p4_blind_forecast_predict.py
           84431edd3df9f03bca012a1478f45d04b2dd79b93d02bc95d679a20288b4ed3f tests/test_p4_blind_forecast_published.py
+          d221b0e64779df6bc87301ea283f09f88245b2f28aa4280167985be888f41fcc docs/P4_DIRECTION_PROJECTION_PLAN.md
+          6efda1a6c339393e18b26d9abe79e4cc2f7cded691b5a169cc9485d0914ec174 scripts/p4_direction_projection/analysis.py
+          c283c446a5bd86d3e7f0255cb43e6c8e6dfc1f4ad48dbedded6d94fef0d9da65 scripts/p4_direction_projection/bound.py
+          274b6c3a03c72f663a08e4f9e0a3155daa3594a074738d8bb0d419f7519b7ea9 scripts/p4_direction_projection/panel.py
+          283fc14bb214dcf31e796119f5bad7549cb83a2aace2f58b67d4385238981431 tests/test_p4_direction_projection_analysis.py
+          686dd8cd495806f32d30a600e2d192a2afb94da0e4d1db79e9ea610497abfe39 tests/test_p4_direction_projection_bound.py
+          27a724b3b9311487359e5e076b09bf7ed412affd7d5a610b28682c44ad5e3054 tests/test_p4_direction_projection_panel.py
+          3e915a413c8b265282ecd9e68c6a338f798cc447246c02fd17ac2d57808d35f9 tests/test_p4_direction_projection_published.py
           EOF
           source_library_tests=()
           neutral_library_tests=()
