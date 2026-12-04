@@ -1,5 +1,6 @@
 """Audit published blind-run custody from Git objects; no simulation or third-party packages."""
 
+import argparse
 from hashlib import sha256
 import json
 from pathlib import Path, PurePosixPath
@@ -10,8 +11,6 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[2]
 BASE = "docs/data/p4_blind_direction"
 PLAN = "docs/P4_BLIND_DIRECTION_PLAN.md"
-PILOT = f"{BASE}/pilot"
-EVAL = f"{BASE}/evaluation"
 PILOT_FILES = ("inputs.json", "forecasts.jsonl.gz", "seal.json")
 EVAL_FILES = ("manifest.json", "cohorts.jsonl.gz", "summary.json")
 
@@ -49,8 +48,11 @@ def published_files(folder, names):
     return {name: (here / name).read_bytes() for name in names}
 
 
-def main():
-    h = json.loads((ROOT / BASE / "history.json").read_bytes())
+def main(*, projection=False):
+    base = "docs/data/p4_direction_projection" if projection else BASE
+    plan = "docs/P4_DIRECTION_PROJECTION_PLAN.md" if projection else PLAN
+    pilot_path, eval_path = f"{base}/pilot", f"{base}/evaluation"
+    h = json.loads((ROOT / base / "history.json").read_bytes())
     commit_keys = ("registration_commit", "source_commit", "pilot_commit")
     receipt_keys = ("pilot_seal_sha256", "evaluation_manifest_sha256")
     require(set(h) == set(commit_keys + receipt_keys), "unexpected history schema")
@@ -68,27 +70,29 @@ def main():
     # A normal ls-tree exit with zero bytes verifies absence without treating
     # errors (missing objects or a shallow history) as proof of absence.
     for rev, forbidden in (
-        (reg, (PILOT, EVAL)),
-        (source, (PILOT, EVAL)),
-        (pilot, (EVAL,)),
+        (reg, (pilot_path, eval_path)),
+        (source, (pilot_path, eval_path)),
+        (pilot, (eval_path,)),
     ):
         require(
             not git("ls-tree", "-z", rev, "--", *forbidden),
             f"premature artifacts at {rev}",
         )
 
-    pp = published_files(PILOT, PILOT_FILES)
+    pp = published_files(pilot_path, PILOT_FILES)
     require(
         set(
-            git("ls-tree", "-rz", "--name-only", pilot, "--", PILOT)
+            git("ls-tree", "-rz", "--name-only", pilot, "--", pilot_path)
             .decode()
             .split("\0")[:-1]
         )
-        == {f"{PILOT}/{name}" for name in PILOT_FILES},
+        == {f"{pilot_path}/{name}" for name in PILOT_FILES},
         "unexpected original pilot tree",
     )
     for name, data in pp.items():
-        require(blob(pilot, f"{PILOT}/{name}") == data, f"sealed pilot changed: {name}")
+        require(
+            blob(pilot, f"{pilot_path}/{name}") == data, f"sealed pilot changed: {name}"
+        )
     seal = json.loads(pp["seal.json"])
     require(digest(pp["seal.json"]) == h["pilot_seal_sha256"], "wrong pilot seal")
     require(
@@ -108,7 +112,19 @@ def main():
         <= sources.keys(),
         "missing blind plan or source",
     )
-    require(digest(blob(reg, PLAN)) == sources[PLAN], "plan differs from registration")
+    if projection:
+        require(
+            {
+                plan,
+                *(
+                    f"scripts/p4_direction_projection/{n}.py"
+                    for n in ("bound", "analysis", "panel")
+                ),
+            }
+            <= sources.keys(),
+            "missing projection plan or source",
+        )
+    require(digest(blob(reg, plan)) == sources[plan], "plan differs from registration")
     for path, expected in sources.items():
         p = PurePosixPath(path)
         require(
@@ -133,7 +149,7 @@ def main():
         "frozen sources changed before the pilot commit",
     )
 
-    ep = published_files(EVAL, EVAL_FILES)
+    ep = published_files(eval_path, EVAL_FILES)
     manifest = json.loads(ep["manifest.json"])
     require(
         digest(ep["manifest.json"]) == h["evaluation_manifest_sha256"],
@@ -158,4 +174,10 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--projection",
+        action="store_true",
+        help="audit the paired direction-projection campaign",
+    )
+    main(projection=parser.parse_args().projection)

@@ -2708,6 +2708,18 @@ matched 96/96 and 31/37 and cannot substitute for that primary. All
 32 unresolved zeros shared a constant-only disk miss. Synthetic Level 0;
 neither robust orientation recovery nor any model or topology gate advanced.
 
+### 3.59 Paired command-direction interval (2026-12-04)
+
+The [registration](P4_DIRECTION_PROJECTION_PLAN.md) at `ef07e95` preceded
+executable freeze `4f9abea` and 4,096 sealed forecasts at `390847e`.
+On the [shared fresh evaluation](P4_DIRECTION_PROJECTION_RESULTS.md) at
+`886899f`, the alternative changed four abstentions into correct gains,
+but neither interval called any of 30 losses; wrong directions remained
+one. Absolute and comparative criteria: **not_supported**. All 31 unresolved
+zeros and one false split under the negative command remain in the records.
+The constant-disk floor is a post-hoc instrument diagnostic; no scientific
+or model authority changed.
+
 ## 4. Summary reclassification
 
 | Existing object | Retained classification | Explicitly not |

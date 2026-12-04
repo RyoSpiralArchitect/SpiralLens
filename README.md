@@ -1113,6 +1113,12 @@ and 31/37 losses. With the registered uncertainty bounds, the predictor
 matched only 45/96 and 0/37: 192/256 signs were withheld. All 32 unresolved
 zero controls in the three settings had a constant-coefficient disk miss.
 
+On a [fresh paired comparison](docs/P4_DIRECTION_PROJECTION_RESULTS.md),
+bounding only the commanded direction narrowed the forward intervals and
+raised correct gain calls from 40 to 44 out of 94. Neither interval called
+any of 30 actual losses. The existing constant-coefficient uncertainty alone
+was sufficient to prevent a loss call on all 30.
+
 ## Development install
 
 Create one virtual environment inside each worktree. Do not reuse an editable
