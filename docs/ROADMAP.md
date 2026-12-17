@@ -1093,6 +1093,15 @@ The next distinct question is whether zero-control survival can itself be
 forecast from an independent pilot without dropping those cases or changing
 the final joint decision. No such predictor or model run has been tested.
 
+### Independent zero-control survival (2026-12-17)
+
+The [nominal zero warning](P4_ZERO_SURVIVAL_RESULTS.md) prevented three
+wrong signs but withheld 28 correct ones on 1,024 new cohorts. It is not
+adopted. The blank is identical before noise across cohorts; the pilot
+cannot see the fresh evaluation noise. A separate future design could
+compare a persistent cohort-level background error with an equal-scale
+error redrawn between stages, keeping the observed zero requirement intact.
+
 ## 4. What “library” means
 
 SpiralLens is not considered a library merely because it is installable.

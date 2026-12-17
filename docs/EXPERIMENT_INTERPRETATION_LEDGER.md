@@ -2731,6 +2731,16 @@ the additional errors were zero-only. Primary **not_supported**; secondary
 arm comparisons do not promote it. Synthetic repeat assumptions do not
 establish physically independent background calibration or any model result.
 
+### 3.61 Independent zero-control forecast (2026-12-17)
+
+The [registration](P4_ZERO_SURVIVAL_PLAN.md) at `231361c` preceded source
+freeze `e08c187`, seal `d5e6505` and [evaluation](P4_ZERO_SURVIVAL_RESULTS.md)
+at `5154bad`. Among 1,024 new synthetic cohorts, the additional zero
+forecast withheld 43 previously called signs: three wrong, 25 correct
+gains, three correct losses and 12 unchanged outcomes. The paired rule
+was **not_supported**. No change to zero qualification, sign thresholds,
+scientific authority or model gates.
+
 ## 4. Summary reclassification
 
 | Existing object | Retained classification | Explicitly not |
