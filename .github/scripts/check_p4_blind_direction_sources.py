@@ -48,8 +48,10 @@ def published_files(folder, names):
     return {name: (here / name).read_bytes() for name in names}
 
 
-def main(*, projection=False, constant_repeat=False):
-    if constant_repeat:
+def main(*, projection=False, constant_repeat=False, zero_survival=False):
+    if zero_survival:
+        base, plan = "docs/data/p4_zero_survival", "docs/P4_ZERO_SURVIVAL_PLAN.md"
+    elif constant_repeat:
         base, plan = "docs/data/p4_constant_repeat", "docs/P4_CONSTANT_REPEAT_PLAN.md"
     elif projection:
         base, plan = (
@@ -119,7 +121,7 @@ def main(*, projection=False, constant_repeat=False):
         <= sources.keys(),
         "missing blind plan or source",
     )
-    if projection or constant_repeat:
+    if projection or constant_repeat or zero_survival:
         require(
             {
                 "docs/P4_DIRECTION_PROJECTION_PLAN.md",
@@ -131,10 +133,10 @@ def main(*, projection=False, constant_repeat=False):
             <= sources.keys(),
             "missing projection plan or source",
         )
-    if constant_repeat:
+    if constant_repeat or zero_survival:
         require(
             {
-                plan,
+                "docs/P4_CONSTANT_REPEAT_PLAN.md",
                 *(
                     f"scripts/p4_constant_repeat/{n}.py"
                     for n in ("acquire", "analysis", "panel")
@@ -142,6 +144,18 @@ def main(*, projection=False, constant_repeat=False):
             }
             <= sources.keys(),
             "missing constant-repeat plan or source",
+        )
+    if zero_survival:
+        require(
+            {
+                plan,
+                *(
+                    f"scripts/p4_zero_survival/{n}.py"
+                    for n in ("forecast", "analysis", "panel")
+                ),
+            }
+            <= sources.keys(),
+            "missing independent zero pilot plan or source",
         )
     require(digest(blob(reg, plan)) == sources[plan], "plan differs from registration")
     for path, expected in sources.items():
@@ -204,5 +218,8 @@ if __name__ == "__main__":
         "--constant-repeat",
         action="store_true",
         help="audit the four-arm constant calibration",
+    )
+    mode.add_argument(
+        "--zero-survival", action="store_true", help="audit the independent zero screen"
     )
     main(**vars(parser.parse_args()))
