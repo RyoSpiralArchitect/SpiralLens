@@ -91,6 +91,9 @@ jobs:
       - name: Check paired projection forecasts were sealed before the shared evaluation
         run: python -I -B .github/scripts/check_p4_blind_direction_sources.py --projection
 
+      - name: Verify four repeat arms were sealed before the common evaluation
+        run: python -I -B .github/scripts/check_p4_blind_direction_sources.py --constant-repeat
+
       - name: Build and inspect the direct wheel
         env:
           EXPECTED_PYTHON: ${{ matrix.python }}
@@ -474,6 +477,14 @@ jobs:
           686dd8cd495806f32d30a600e2d192a2afb94da0e4d1db79e9ea610497abfe39 tests/test_p4_direction_projection_bound.py
           27a724b3b9311487359e5e076b09bf7ed412affd7d5a610b28682c44ad5e3054 tests/test_p4_direction_projection_panel.py
           3e915a413c8b265282ecd9e68c6a338f798cc447246c02fd17ac2d57808d35f9 tests/test_p4_direction_projection_published.py
+          d860e0cb8659bd8298f49e9cec1d98ea5ec7c5ebfdc90718f92e18969af18900 docs/P4_CONSTANT_REPEAT_PLAN.md
+          c7e3af4310ef465cec43f29357813895a810b7910814ebc22513206934ed5020 scripts/p4_constant_repeat/acquire.py
+          ab3fe2c4c1832fabec0ec77c69bc9c47593d2fe2ae386b392c7972296a842eee scripts/p4_constant_repeat/analysis.py
+          c2e8f36220a9240c8a38080f14b978b485c4828a4fb3b69fed96935de74de790 scripts/p4_constant_repeat/panel.py
+          f008cdee38f59e3b9956f12b75c5ca71db392195c1ebac38dcf85d6e7ba3883a tests/test_p4_constant_repeat_acquire.py
+          d71842a0e4f4e2ffb487b450f9b16b486025b1e8a31fd7e40ad243599411a4b7 tests/test_p4_constant_repeat_analysis.py
+          f34cf6790d8b78890dc376fb86f1a35407e5b9db1c34a518071f9682c51cc183 tests/test_p4_constant_repeat_panel.py
+          594daf18f834bfefff72324aa859d3093db722945ee73965aeab1e65fe7c33a4 tests/test_p4_constant_repeat_published.py
           EOF
           source_library_tests=()
           neutral_library_tests=()

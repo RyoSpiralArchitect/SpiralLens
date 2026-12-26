@@ -48,9 +48,16 @@ def published_files(folder, names):
     return {name: (here / name).read_bytes() for name in names}
 
 
-def main(*, projection=False):
-    base = "docs/data/p4_direction_projection" if projection else BASE
-    plan = "docs/P4_DIRECTION_PROJECTION_PLAN.md" if projection else PLAN
+def main(*, projection=False, constant_repeat=False):
+    if constant_repeat:
+        base, plan = "docs/data/p4_constant_repeat", "docs/P4_CONSTANT_REPEAT_PLAN.md"
+    elif projection:
+        base, plan = (
+            "docs/data/p4_direction_projection",
+            "docs/P4_DIRECTION_PROJECTION_PLAN.md",
+        )
+    else:
+        base, plan = BASE, PLAN
     pilot_path, eval_path = f"{base}/pilot", f"{base}/evaluation"
     h = json.loads((ROOT / base / "history.json").read_bytes())
     commit_keys = ("registration_commit", "source_commit", "pilot_commit")
@@ -112,10 +119,10 @@ def main(*, projection=False):
         <= sources.keys(),
         "missing blind plan or source",
     )
-    if projection:
+    if projection or constant_repeat:
         require(
             {
-                plan,
+                "docs/P4_DIRECTION_PROJECTION_PLAN.md",
                 *(
                     f"scripts/p4_direction_projection/{n}.py"
                     for n in ("bound", "analysis", "panel")
@@ -123,6 +130,18 @@ def main(*, projection=False):
             }
             <= sources.keys(),
             "missing projection plan or source",
+        )
+    if constant_repeat:
+        require(
+            {
+                plan,
+                *(
+                    f"scripts/p4_constant_repeat/{n}.py"
+                    for n in ("acquire", "analysis", "panel")
+                ),
+            }
+            <= sources.keys(),
+            "missing constant-repeat plan or source",
         )
     require(digest(blob(reg, plan)) == sources[plan], "plan differs from registration")
     for path, expected in sources.items():
@@ -175,9 +194,15 @@ def main(*, projection=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
         "--projection",
         action="store_true",
         help="audit the paired direction-projection campaign",
     )
-    main(projection=parser.parse_args().projection)
+    mode.add_argument(
+        "--constant-repeat",
+        action="store_true",
+        help="audit the four-arm constant calibration",
+    )
+    main(**vars(parser.parse_args()))

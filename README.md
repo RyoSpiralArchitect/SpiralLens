@@ -1119,6 +1119,12 @@ raised correct gain calls from 40 to 44 out of 94. Neither interval called
 any of 30 actual losses. The existing constant-coefficient uncertainty alone
 was sufficient to prevent a loss call on all 30.
 
+The [four-arm constant measurement](docs/P4_CONSTANT_REPEAT_RESULTS.md)
+separated the subject and reference budgets. Four aligned raw reads on both
+sides reduced the constant radius by a median 49.84% and correctly called
+6/33 joint losses versus zero at baseline. Wrong-direction calls rose from
+5 to 10, all on zero-only losses, so the paired criterion did not pass.
+
 ## Development install
 
 Create one virtual environment inside each worktree. Do not reuse an editable
