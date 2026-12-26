@@ -2697,6 +2697,17 @@ fixed laboratory angle the sign matched 27/27 gains and 4/6 losses; the
 remaining 31 did not change joint status. This uses known synthetic angles
 and retains zero-control failures. No model claim or gate changes.
 
+### 3.58 Blind direction with independent pilot noise (2026-12-04)
+
+The [registration](P4_BLIND_DIRECTION_PLAN.md) at `9e0744c` preceded
+source freeze `be58b76` and the sealed 2,048 forecasts at `8a40f16`.
+The [independent evaluation](P4_BLIND_DIRECTION_RESULTS.md) at `1176c94`
+returned **not_supported**: the primary interval matched 45/96 forward
+gains and 0/37 losses, with 192/256 abstentions. The secondary point sign
+matched 96/96 and 31/37 and cannot substitute for that primary. All
+32 unresolved zeros shared a constant-only disk miss. Synthetic Level 0;
+neither robust orientation recovery nor any model or topology gate advanced.
+
 ## 4. Summary reclassification
 
 | Existing object | Retained classification | Explicitly not |

@@ -1107,6 +1107,12 @@ Forward pairs passed with all controls in 58/64 aligned and 0/64 opposed
 cases. At the fixed lab angle the forecast matched 27/27 gains and 4/6
 losses among cohorts that switched. The two errors involved the zero control.
 
+In the [blind independent-pilot test](docs/P4_BLIND_DIRECTION_RESULTS.md)
+on 256 new cohorts, the measured point sign matched 96/96 forward gains
+and 31/37 losses. With the registered uncertainty bounds, the predictor
+matched only 45/96 and 0/37: 192/256 signs were withheld. All 32 unresolved
+zero controls in the three settings had a constant-coefficient disk miss.
+
 ## Development install
 
 Create one virtual environment inside each worktree. Do not reuse an editable
