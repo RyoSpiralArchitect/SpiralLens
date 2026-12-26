@@ -1,0 +1,7 @@
+{
+  "registration_commit": "231361c0339e12cb74ee2963a426b6803db018c9",
+  "source_commit": "e08c1873cc9041dc3a023509605ec5a9fe5265f5",
+  "pilot_commit": "d5e6505d9a62b098f63a13502c5e204568b329cc",
+  "pilot_seal_sha256": "37a3fe67d7708b4a4f03eee9850afda7eee84dd64f0f3a588a91c94dfb075824",
+  "evaluation_manifest_sha256": "86d4de1fda5a8a651762e754038575392454dbd62dfbb986fa12d611dbebf2b8"
+}

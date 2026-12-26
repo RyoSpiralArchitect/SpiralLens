@@ -1125,6 +1125,11 @@ sides reduced the constant radius by a median 49.84% and correctly called
 6/33 joint losses versus zero at baseline. Wrong-direction calls rose from
 5 to 10, all on zero-only losses, so the paired criterion did not pass.
 
+On [1,024 fresh cohorts](docs/P4_ZERO_SURVIVAL_RESULTS.md), adding a
+separate nominal zero pilot prevented three of 20 wrong signs, but withheld
+25 correct gains and three correct losses. The zero control itself remained
+unchanged. This synthetic blank has no persistent cohort-specific signal.
+
 ## Development install
 
 Create one virtual environment inside each worktree. Do not reuse an editable

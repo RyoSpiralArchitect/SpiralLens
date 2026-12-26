@@ -94,6 +94,9 @@ jobs:
       - name: Verify four repeat arms were sealed before the common evaluation
         run: python -I -B .github/scripts/check_p4_blind_direction_sources.py --constant-repeat
 
+      - name: Verify independent zero and both4 pilots were sealed before evaluation
+        run: python -I -B .github/scripts/check_p4_blind_direction_sources.py --zero-survival
+
       - name: Build and inspect the direct wheel
         env:
           EXPECTED_PYTHON: ${{ matrix.python }}
@@ -485,6 +488,12 @@ jobs:
           d71842a0e4f4e2ffb487b450f9b16b486025b1e8a31fd7e40ad243599411a4b7 tests/test_p4_constant_repeat_analysis.py
           f34cf6790d8b78890dc376fb86f1a35407e5b9db1c34a518071f9682c51cc183 tests/test_p4_constant_repeat_panel.py
           594daf18f834bfefff72324aa859d3093db722945ee73965aeab1e65fe7c33a4 tests/test_p4_constant_repeat_published.py
+          869ab92a3732a53c4ffcdbef2f2ee519ad0b414b4f23b15a2065b733977098e1 docs/P4_ZERO_SURVIVAL_PLAN.md
+          c41363eeda7ba694591d33b717c8e671fb7e0bd2dddac0ad556f62a4c3611e14 scripts/p4_zero_survival/analysis.py
+          68ebfb14d1c4a3aa1cd170907727fcdc502f838eec381b230b282326e9bbed9e scripts/p4_zero_survival/forecast.py
+          eecd68d74dba9b8c4cca38bffbb163bc6eb1e215c531934c96654ad389edeb71 scripts/p4_zero_survival/panel.py
+          b6d188c555182ca727ab2c81473ec00df438aac51416e6d80ade93936779d6c3 tests/test_p4_zero_survival.py
+          7470f4f0723bb72afea1f2b843dd714aa5367ffd29959bc968188b0a3fe501eb tests/test_p4_zero_survival_published.py
           EOF
           source_library_tests=()
           neutral_library_tests=()
