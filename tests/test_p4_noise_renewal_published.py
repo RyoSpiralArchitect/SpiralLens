@@ -13,7 +13,7 @@ from scipy.stats import binom, binomtest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-import audit_p4_endpoint_coupling as coupling  # noqa: E402
+from p4_audits import endpoint_coupling as coupling  # noqa: E402
 from p4_noise_renewal import panel  # noqa: E402
 
 BASE = ROOT / "docs/data/p4_noise_renewal"

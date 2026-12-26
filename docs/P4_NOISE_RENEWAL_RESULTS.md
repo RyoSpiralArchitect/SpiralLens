@@ -141,7 +141,7 @@ interval coverage does not certify the raw budget.
 
 ## Exploratory only: is a separate blank interchangeable?
 
-After opening outcomes, [swap only the 48 blank decision](../scripts/audit_p4_endpoint_coupling.py)
+After opening outcomes, [swap only the 48 blank decision](../scripts/p4_audits/endpoint_coupling.py)
 across arms on the same cohort and sign. The single and both pairs stay
 fixed. No new draws, readout or change to a registered endpoint. Counts
 are false splits / paths kept by the indicated blank.
@@ -252,6 +252,22 @@ supports an asymmetric readout (sometimes excluding zero), not a precise
 distance estimate or a binary one-versus-two classifier. Do not equate
 the midpoint radius with uncertainty in each center separately.
 
+## Prefix coverage supplement
+
+Review after `68c5ca1` found that the sealed prefix's `misses` reports
+**role-budget failures only**. The [retrospective supplement](data/p4_noise_renewal/prefix_coverage.jsonl.gz)
+is a separate replay, not an additional prediction or a replacement seal.
+Every one of 32,768 complete cells matched its pre-endpoint digest before
+projection to per-fixture status, midpoint radius, separation bounds, and
+both coverage flags. Zero rows have no applicable interval. No endpoint,
+new seed, regrouping or changed decision entered this reconstruction.
+
+Across 294,912 nonzero rows, all midpoints were covered. Separation failed
+1,205 times for singles, 167 forward and 197 reverse; **1,567 of 1,569**
+failures had every role within budget. These are repeated observations
+over eight radii and three commands, not independent cohorts. Raw budget
+coverage cannot substitute for coverage of the injected spacing.
+
 ## Research reuse and evidence
 
 The internal [counting component](../scripts/p4_noise_renewal/reliability.py)
@@ -277,8 +293,8 @@ Archive-only audit, independent recount and exploratory swap:
 
 ```sh
 .venv/bin/python -I -B .github/scripts/check_p4_blind_direction_sources.py --noise-renewal
-.venv/bin/python -m pytest -q tests/test_p4_noise_renewal_published.py
-.venv/bin/python -I -B scripts/audit_p4_endpoint_coupling.py
+.venv/bin/python -m pytest -q tests/test_p4_noise_renewal_published.py tests/test_p4_renewal_audits.py
+.venv/bin/python -I -B scripts/p4_audits/endpoint_coupling.py
 ```
 
 Exact verification (no new cohort, does not write the archive):
@@ -289,6 +305,7 @@ panel_dir=docs/data/p4_noise_renewal
 .venv/bin/python -m p4_noise_renewal.panel seal "$panel_dir/pilot" --workers 3 --verify
 .venv/bin/python -m p4_noise_renewal.panel evaluate "$panel_dir/pilot" "$panel_dir/evaluation" --workers 3 --verify \
   --expect-seal 001520492aa30daa7e998923a47913b0ec990b4e6d275fbd70ad45fef8470b80
+.venv/bin/python -m p4_audits.prefix_coverage --workers 3 --verify
 ```
 
 Level 0 synthetic calibration only. No adoption of a sign predictor,

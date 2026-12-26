@@ -14,7 +14,7 @@ from math import acos, degrees, hypot
 from pathlib import Path
 from statistics import median
 
-BASE = Path(__file__).resolve().parents[1] / "docs/data/p4_noise_renewal"
+BASE = Path(__file__).resolve().parents[2] / "docs/data/p4_noise_renewal"
 PREFIX_SHA = "c63eb12232d49454bd1d2b3e71de02c4b8aef7b992542860d59c8b89c5475df7"
 ENDPOINT_SHA = "519cb0fd4e91ca827611c842f19911e5c08243d4d6694876d814aeb3dd4b988b"
 

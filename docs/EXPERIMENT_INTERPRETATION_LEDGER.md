@@ -2768,6 +2768,14 @@ single interval contains both zero and 0.16: no positive identification
 of one center. No model, sign-rule, public API, gate or scientific
 authority change.
 
+**Post-evaluation correction (2026-12-27 JST, after `68c5ca1`).** The
+prefix's `misses` field lists raw role budgets, not interval failures.
+The [coverage supplement](P4_NOISE_RENEWAL_RESULTS.md#prefix-coverage-supplement)
+exposes those separate outcomes by matching the original full-cell
+digests. It was not available to define groups or forecasts. The
+exploratory script now lives outside the acquisition glob. No change
+to sealed data, denominators, decisions or claim level.
+
 ## 4. Summary reclassification
 
 | Existing object | Retained classification | Explicitly not |
