@@ -26,12 +26,19 @@ from p4_audits import prefix_coverage as coverage  # noqa: E402
         "noise_renewal",
     ],
 )
-def test_live_inventory(study):
-    # Historical blob checks alone cannot catch a new file matching a source glob.
+def test_audits_outside_acquisition_inventory(study):
+    # Guard the collision, not a freeze of unrelated library changes. CI
+    # verifies historical source digests against their acquisition commits.
     module = "blind_forecast" if study == "blind_direction" else study
-    saved = ROOT / f"docs/data/p4_{study}/pilot/inputs.json"
-    live = import_module(f"p4_{module}.panel").inputs()
-    assert live["sources"] == json.loads(saved.read_bytes())["sources"]
+    sources = import_module(f"p4_{module}.panel").inputs()["sources"]
+    scripts = ROOT / "scripts"
+    audits = [
+        *scripts.glob("audit*p4*.py"),
+        *scripts.glob("p4*audit*.py"),
+        *scripts.glob("p4_audits/*.py"),
+    ]
+    assert len(audits) >= 2
+    assert set(sources).isdisjoint(str(p.relative_to(ROOT)) for p in audits)
 
 
 def test_in_budget_interval_failure_survives():

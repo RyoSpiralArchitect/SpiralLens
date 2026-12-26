@@ -515,7 +515,7 @@ jobs:
           84f18d96c7fcbb4fc7da8eac485626d86b289afb4985de07efbd23fc039c5f8b scripts/p4_audits/endpoint_coupling.py
           c5361dd8cfb50ac809e0681cba15c7a883de624c873859358b8142a76734e9ed scripts/p4_audits/prefix_coverage.py
           4f52b0d4f2cea2390870f3f197c9fef614ec26ed0f8b890d88c45065d74cec0f tests/test_p4_noise_renewal_published.py
-          d132dc988414977a0616d8b52033bda1017b60beebbdf1f9b5a1690b75eea970 tests/test_p4_renewal_audits.py
+          744f7bcb65319fc4da4549cbfbe47a87887c2cbab2cad67d6fc870fcbc27b4ee tests/test_p4_renewal_audits.py
           EOF
           source_library_tests=()
           neutral_library_tests=()

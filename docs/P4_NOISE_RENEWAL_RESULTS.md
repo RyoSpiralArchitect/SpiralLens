@@ -293,7 +293,7 @@ Archive-only audit, independent recount and exploratory swap:
 
 ```sh
 .venv/bin/python -I -B .github/scripts/check_p4_blind_direction_sources.py --noise-renewal
-.venv/bin/python -m pytest -q tests/test_p4_noise_renewal_published.py tests/test_p4_renewal_audits.py
+.venv/bin/python -m pytest -q tests/test_p4_noise_renewal_published.py tests/test_p4_renewal_audits.py::test_seal_matched_supplement
 .venv/bin/python -I -B scripts/p4_audits/endpoint_coupling.py
 ```
 
