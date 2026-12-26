@@ -48,8 +48,16 @@ def published_files(folder, names):
     return {name: (here / name).read_bytes() for name in names}
 
 
-def main(*, projection=False, constant_repeat=False, zero_survival=False):
-    if zero_survival:
+def main(
+    *,
+    projection=False,
+    constant_repeat=False,
+    zero_survival=False,
+    zero_persistence=False,
+):
+    if zero_persistence:
+        base, plan = "docs/data/p4_zero_persistence", "docs/P4_ZERO_PERSISTENCE_PLAN.md"
+    elif zero_survival:
         base, plan = "docs/data/p4_zero_survival", "docs/P4_ZERO_SURVIVAL_PLAN.md"
     elif constant_repeat:
         base, plan = "docs/data/p4_constant_repeat", "docs/P4_CONSTANT_REPEAT_PLAN.md"
@@ -121,7 +129,7 @@ def main(*, projection=False, constant_repeat=False, zero_survival=False):
         <= sources.keys(),
         "missing blind plan or source",
     )
-    if projection or constant_repeat or zero_survival:
+    if projection or constant_repeat or zero_survival or zero_persistence:
         require(
             {
                 "docs/P4_DIRECTION_PROJECTION_PLAN.md",
@@ -133,7 +141,7 @@ def main(*, projection=False, constant_repeat=False, zero_survival=False):
             <= sources.keys(),
             "missing projection plan or source",
         )
-    if constant_repeat or zero_survival:
+    if constant_repeat or zero_survival or zero_persistence:
         require(
             {
                 "docs/P4_CONSTANT_REPEAT_PLAN.md",
@@ -145,10 +153,10 @@ def main(*, projection=False, constant_repeat=False, zero_survival=False):
             <= sources.keys(),
             "missing constant-repeat plan or source",
         )
-    if zero_survival:
+    if zero_survival or zero_persistence:
         require(
             {
-                plan,
+                "docs/P4_ZERO_SURVIVAL_PLAN.md",
                 *(
                     f"scripts/p4_zero_survival/{n}.py"
                     for n in ("forecast", "analysis", "panel")
@@ -156,6 +164,18 @@ def main(*, projection=False, constant_repeat=False, zero_survival=False):
             }
             <= sources.keys(),
             "missing independent zero pilot plan or source",
+        )
+    if zero_persistence:
+        require(
+            {
+                plan,
+                *(
+                    f"scripts/p4_zero_persistence/{n}.py"
+                    for n in ("acquire", "analysis", "panel")
+                ),
+            }
+            <= sources.keys(),
+            "missing zero crossover plan or source",
         )
     require(digest(blob(reg, plan)) == sources[plan], "plan differs from registration")
     for path, expected in sources.items():
@@ -182,23 +202,25 @@ def main(*, projection=False, constant_repeat=False, zero_survival=False):
         "frozen sources changed before the pilot commit",
     )
 
-    ep = published_files(eval_path, EVAL_FILES)
+    shards = ("first.jsonl.gz", "last.jsonl.gz")
+    names = (
+        (*shards, "summary.json", "manifest.json") if zero_persistence else EVAL_FILES
+    )
+    ep = published_files(eval_path, names)
     manifest = json.loads(ep["manifest.json"])
     require(
         digest(ep["manifest.json"]) == h["evaluation_manifest_sha256"],
         "wrong evaluation manifest",
     )
+    data_match = (
+        manifest["shards_sha256"] == {name: digest(ep[name]) for name in shards}
+        if zero_persistence
+        else manifest["cohorts_sha256"] == digest(ep["cohorts.jsonl.gz"])
+    )
     require(
-        (
-            manifest["pilot_seal_sha256"],
-            manifest["cohorts_sha256"],
-            manifest["summary_sha256"],
-        )
-        == (
-            h["pilot_seal_sha256"],
-            digest(ep["cohorts.jsonl.gz"]),
-            digest(ep["summary.json"]),
-        ),
+        data_match
+        and manifest["pilot_seal_sha256"] == h["pilot_seal_sha256"]
+        and manifest["summary_sha256"] == digest(ep["summary.json"]),
         "evaluation not tied to the original pilot seal and evidence",
     )
     print(
@@ -221,5 +243,10 @@ if __name__ == "__main__":
     )
     mode.add_argument(
         "--zero-survival", action="store_true", help="audit the independent zero screen"
+    )
+    mode.add_argument(
+        "--zero-persistence",
+        action="store_true",
+        help="audit the matched and redrawn crossover",
     )
     main(**vars(parser.parse_args()))

@@ -1130,6 +1130,13 @@ separate nominal zero pilot prevented three of 20 wrong signs, but withheld
 25 correct gains and three correct losses. The zero control itself remained
 unchanged. This synthetic blank has no persistent cohort-specific signal.
 
+A [matched versus redrawn test](docs/P4_ZERO_PERSISTENCE_RESULTS.md) then
+introduced persistent background offsets. At 9 × 10⁻⁶ the same 289 warnings
+caught 71 zero failures when matched versus 37 when crossed. The matched
+screen prevented 19 wrong signs but also withheld 62 correct signs. The
+predictability criterion passed on part of the grid; the adoption rule
+passed nowhere. Synthetic calibration only.
+
 ## Development install
 
 Create one virtual environment inside each worktree. Do not reuse an editable
