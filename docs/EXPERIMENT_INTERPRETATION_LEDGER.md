@@ -2753,6 +2753,29 @@ Nesting of single false splits inside zero failures was an exploratory
 recount only. Neither observation establishes real-model persistence
 or changes any gate, reader threshold or scientific authority.
 
+### 3.63 Same direction, renewed measurement noise (2026-12-26)
+
+[Registration](P4_NOISE_RENEWAL_PLAN.md) `6c31b99` preceded frozen source
+`d9200fa`, the through-36 seal `99401c4` and [evaluation](P4_NOISE_RENEWAL_RESULTS.md)
+`4de22be`. On 4,096 new synthetic cohorts the primary gap persisted:
++28.38 points carried and +29.18 fresh. Prior-only reliability **not met**;
+prior plus same-read blank **met** the provisional limits on both signs.
+The conditional result concerns paths with a known single retained through
+36. Swapping the endpoint blank between arms after opening the outcomes
+produced errors. This swap, direction strata, all-cohort two-sign
+availability and interval widths are exploratory only. Every live-kept
+single interval contains both zero and 0.16: no positive identification
+of one center. No model, sign-rule, public API, gate or scientific
+authority change.
+
+**Post-evaluation correction (2026-12-27 JST, after `68c5ca1`).** The
+prefix's `misses` field lists raw role budgets, not interval failures.
+The [coverage supplement](P4_NOISE_RENEWAL_RESULTS.md#prefix-coverage-supplement)
+exposes those separate outcomes by matching the original full-cell
+digests. It was not available to define groups or forecasts. The
+exploratory script now lives outside the acquisition glob. No change
+to sealed data, denominators, decisions or claim level.
+
 ## 4. Summary reclassification
 
 | Existing object | Retained classification | Explicitly not |

@@ -1137,6 +1137,13 @@ screen prevented 19 wrong signs but also withheld 62 correct signs. The
 predictability criterion passed on part of the grid; the adoption rule
 passed nowhere. Synthetic calibration only.
 
+With [fresh noise at 48](docs/P4_NOISE_RENEWAL_RESULTS.md), a signed
+blank failure at 36 still separated first-split risks: 403/1,328 vs
+28/2,401 for +b. The 36 check alone missed the 1% development target.
+Checking the blank again in the same 48 read met the provisional limits
+for both signs, keeping 56.40% / 54.81% of at-risk paths. This is one
+synthetic stress with common noise across fixtures, not a library guarantee.
+
 ## Development install
 
 Create one virtual environment inside each worktree. Do not reuse an editable

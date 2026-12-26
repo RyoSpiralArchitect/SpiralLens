@@ -1112,6 +1112,31 @@ paths lost zero without ever splitting. Test whether the ordering survives
 independent measurement noise across radii before treating it as a warning
 of spurious splitting. This ordering was exploratory, not a time forecast.
 
+### Independent measurement noise at 48 (2026-12-26)
+
+The [36 → 48 comparison](P4_NOISE_RENEWAL_RESULTS.md) on 4,096 new
+synthetic cohorts retained a +29.18-point first-split gap under fresh
+noise. Checking only the prior blank missed the tolerance. Requiring the
+prior and same-read blank met the conditional development limits, at the
+cost of withholding 43.60% / 45.19% of at-risk paths. This is a reference
+point for a research instrument, not LIB-L0 admission.
+
+Before extending the result, separate the blank's subject noise from
+its reference, witness, diagonal and off noise. Compare shared versus
+independent subject and background draws in a paired 2 × 2 with fixed
+direction, history and thresholds. Include all-cohort yield separately
+from first-split risk. The archive swap was exploratory and changed both
+noise sources at once. Report directional support, not just pooled
+coverage: the live check kept just one at-risk path per sign below 60°.
+An exploratory count found exactly one usable sign by blank checks alone
+on 3,880/4,096 cohorts. A future test should lock this decision before
+target reads and withhold both/neither; the opposite sign is not a
+substitute for a specified command. Test resolution separately from
+coverage: every live-kept true single still admits 0.16 in its reported
+separation interval. Future validation needs a predeclared width or
+alternative-spacing exclusion target alongside the false-split cap.
+No follow-up panel is registered or acquired here.
+
 ## 4. What “library” means
 
 SpiralLens is not considered a library merely because it is installable.

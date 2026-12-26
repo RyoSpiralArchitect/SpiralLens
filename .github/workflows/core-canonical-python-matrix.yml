@@ -100,6 +100,9 @@ jobs:
       - name: Verify the two blank slots and both halves of the persistence crossover
         run: python -I -B .github/scripts/check_p4_blind_direction_sources.py --zero-persistence
 
+      - name: Verify the through-36 seal precedes both noise continuations at 48
+        run: python -I -B .github/scripts/check_p4_blind_direction_sources.py --noise-renewal
+
       - name: Build and inspect the direct wheel
         env:
           EXPECTED_PYTHON: ${{ matrix.python }}
@@ -503,6 +506,16 @@ jobs:
           1cada9da9fb2784159d744056ee50853b8ac289744dbf1f041a3a5985f0d6514 scripts/p4_zero_persistence/panel.py
           261e5ec59b66603cb03b1032d18447e6094f28b67db7700ebc626282b5827f98 tests/test_p4_zero_persistence.py
           4798eaa8d2927038e1d4fca8341af66e8fc24ae007e973652d1be507cf745106 tests/test_p4_zero_persistence_published.py
+          2fde939a09a0d1e0990b3fdd8d18456657d827ea4f0392ab4260b1472b1eb367 docs/P4_NOISE_RENEWAL_PLAN.md
+          484d631c3b2cb4a9e84ef7c7310eeee989ee75408d76978ba46b5d4b91ae54e3 scripts/p4_noise_renewal/acquire.py
+          0024e3ee7c327000144cb8e7bcc57df44930894d1b049f17a46d817c32499f78 scripts/p4_noise_renewal/analysis.py
+          41e340507ee15b17f1ca76cce6e21429b0461600ac4d7442d1e7f348a373a149 scripts/p4_noise_renewal/panel.py
+          76b8c9f6a4238feaa702147d7d608ab979b918984301623ea97b60b80bccff6e scripts/p4_noise_renewal/reliability.py
+          60da1e4d68f2066af1a99347b07defcd87dae82a288545f7ac877df305587a4e tests/test_p4_noise_renewal.py
+          84f18d96c7fcbb4fc7da8eac485626d86b289afb4985de07efbd23fc039c5f8b scripts/p4_audits/endpoint_coupling.py
+          c5361dd8cfb50ac809e0681cba15c7a883de624c873859358b8142a76734e9ed scripts/p4_audits/prefix_coverage.py
+          4f52b0d4f2cea2390870f3f197c9fef614ec26ed0f8b890d88c45065d74cec0f tests/test_p4_noise_renewal_published.py
+          744f7bcb65319fc4da4549cbfbe47a87887c2cbab2cad67d6fc870fcbc27b4ee tests/test_p4_renewal_audits.py
           EOF
           source_library_tests=()
           neutral_library_tests=()
