@@ -55,8 +55,11 @@ def main(
     zero_survival=False,
     zero_persistence=False,
     noise_renewal=False,
+    blank_factorial=False,
 ):
-    if noise_renewal:
+    if blank_factorial:
+        base, plan = "docs/data/p4_blank_factorial", "docs/P4_BLANK_FACTORIAL_PLAN.md"
+    elif noise_renewal:
         base, plan = "docs/data/p4_noise_renewal", "docs/P4_NOISE_RENEWAL_PLAN.md"
     elif zero_persistence:
         base, plan = "docs/data/p4_zero_persistence", "docs/P4_ZERO_PERSISTENCE_PLAN.md"
@@ -138,6 +141,7 @@ def main(
         or zero_survival
         or zero_persistence
         or noise_renewal
+        or blank_factorial
     ):
         require(
             {
@@ -150,7 +154,13 @@ def main(
             <= sources.keys(),
             "missing projection plan or source",
         )
-    if constant_repeat or zero_survival or zero_persistence or noise_renewal:
+    if (
+        constant_repeat
+        or zero_survival
+        or zero_persistence
+        or noise_renewal
+        or blank_factorial
+    ):
         require(
             {
                 "docs/P4_CONSTANT_REPEAT_PLAN.md",
@@ -162,7 +172,7 @@ def main(
             <= sources.keys(),
             "missing constant-repeat plan or source",
         )
-    if zero_survival or zero_persistence or noise_renewal:
+    if zero_survival or zero_persistence or noise_renewal or blank_factorial:
         require(
             {
                 "docs/P4_ZERO_SURVIVAL_PLAN.md",
@@ -174,7 +184,7 @@ def main(
             <= sources.keys(),
             "missing independent zero pilot plan or source",
         )
-    if zero_persistence or noise_renewal:
+    if zero_persistence or noise_renewal or blank_factorial:
         require(
             {
                 "docs/P4_ZERO_PERSISTENCE_PLAN.md",
@@ -186,10 +196,10 @@ def main(
             <= sources.keys(),
             "missing zero crossover plan or source",
         )
-    if noise_renewal:
+    if noise_renewal or blank_factorial:
         require(
             {
-                plan,
+                "docs/P4_NOISE_RENEWAL_PLAN.md",
                 *(
                     f"scripts/p4_noise_renewal/{n}.py"
                     for n in ("acquire", "analysis", "panel", "reliability")
@@ -197,6 +207,18 @@ def main(
             }
             <= sources.keys(),
             "missing renewal plan or source",
+        )
+    if blank_factorial:
+        require(
+            {
+                plan,
+                *(
+                    f"scripts/p4_blank_factorial/{n}.py"
+                    for n in ("acquire", "analysis", "links", "panel", "policy")
+                ),
+            }
+            <= sources.keys(),
+            "missing factorial plan or source",
         )
     require(digest(blob(reg, plan)) == sources[plan], "plan differs from registration")
     for path, expected in sources.items():
@@ -274,5 +296,10 @@ if __name__ == "__main__":
         "--noise-renewal",
         action="store_true",
         help="audit the sealed prefix and both 48 continuations",
+    )
+    mode.add_argument(
+        "--blank-factorial",
+        action="store_true",
+        help="audit sealed blank decisions and common targets",
     )
     main(**vars(parser.parse_args()))

@@ -103,6 +103,9 @@ jobs:
       - name: Verify the through-36 seal precedes both noise continuations at 48
         run: python -I -B .github/scripts/check_p4_blind_direction_sources.py --noise-renewal
 
+      - name: Verify sealed factorial zeros and choices precede all 48 targets
+        run: python -I -B .github/scripts/check_p4_blind_direction_sources.py --blank-factorial
+
       - name: Build and inspect the direct wheel
         env:
           EXPECTED_PYTHON: ${{ matrix.python }}
@@ -516,6 +519,15 @@ jobs:
           c5361dd8cfb50ac809e0681cba15c7a883de624c873859358b8142a76734e9ed scripts/p4_audits/prefix_coverage.py
           4f52b0d4f2cea2390870f3f197c9fef614ec26ed0f8b890d88c45065d74cec0f tests/test_p4_noise_renewal_published.py
           744f7bcb65319fc4da4549cbfbe47a87887c2cbab2cad67d6fc870fcbc27b4ee tests/test_p4_renewal_audits.py
+          a582199f4ce19871503f63d410a1d3740c0d7e58fad04a8051958970b1d3bc25 docs/P4_BLANK_FACTORIAL_PLAN.md
+          7db7d0aa6bf226a588c74500a847ec9baf72fd09c7f06ed4a48815448e4bed75 scripts/p4_blank_factorial/acquire.py
+          54c2436b307d6b4939aea4ef61fbdaad17933db4de9fb96b217a7496410a05d4 scripts/p4_blank_factorial/analysis.py
+          dee347838ddf2b8a772e8db04c6d472d9db328f1f7e81a6c8ba450ad67e33ad0 scripts/p4_blank_factorial/links.py
+          51e06c385e1e0335eaf67920d379520181b833baccc0556eb997df79a5937f5a scripts/p4_blank_factorial/panel.py
+          aa3c8de774ab86ec9cf97205e39794b254a4a73b9dbda4ccfa7b15832d6214ee scripts/p4_blank_factorial/policy.py
+          375754a8d8a3a62cbaf29fc86efffcd75350d2999ae70922805b25883db094a4 tests/test_p4_blank_factorial.py
+          1c8d64add783044f4fb0af54216dfbfdc7845642caec3a5f2629787554be2757 tests/test_p4_blank_factorial_published.py
+          011bb78d3f79ce51543363d4c6ea0c28bb0cc1e22d389d70cde309bbcfdb0743 scripts/p4_audits/blank_direction.py
           EOF
           source_library_tests=()
           neutral_library_tests=()

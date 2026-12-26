@@ -2776,6 +2776,20 @@ digests. It was not available to define groups or forecasts. The
 exploratory script now lives outside the acquisition glob. No change
 to sealed data, denominators, decisions or claim level.
 
+### 3.64 Pairing the live zero with one common target (2026-12-27)
+
+[Registration](P4_BLANK_FACTORIAL_PLAN.md) `d5056be` → sources `0caad30`
+→ 32,768 control-only choices `1e9851d` → [common targets](P4_BLANK_FACTORIAL_RESULTS.md)
+`4fc49c7`. In 4,771 prior-passing +b paths, independent on noise alone
+added five erroneous admissions vs none removed (p=.03125 > .025):
+**increase not established**, not equivalence. All four couplings met
+the aggregate development limits on both signs. The fully independent
+blank still admitted 11/201 and 12/216 false splits in the 60–90° bin.
+The two-sign availability diagnostic was sealed before targets; the
+5° breakdown and error overlap with both-pass cases are post-outcome.
+No tuning or adoption. Results remain synthetic Level 0, not evidence
+of model topology, spacing precision, or a change in library authority.
+
 ## 4. Summary reclassification
 
 | Existing object | Retained classification | Explicitly not |
