@@ -170,6 +170,62 @@ there. Those paths contained 61/56 and 59/64 forward/reverse detections.
 This is a reason to measure the cost of the earlier screen on a new panel,
 not permission to remove it.
 
+### Exploratory directions: where is a reading actually available?
+
+The live result is **not uniform over directions**. Stratify the fresh
+arm by the unsigned angle between the known background displacement and
+the signed command. Use the angle **only** to audit the archive. Columns
+show first splits (before the live check) and paths kept by both blanks,
+each over the same at-risk denominator within the band. Bands include
+the lower edge, exclude the upper edge except for 180°. No bin was a
+registered target or a predictor input.
+
+| Angle | +b split | +b kept | −b split | −b kept |
+| --- | ---: | ---: | ---: | ---: |
+| 0–30° | 219/487 | 0/487 | 222/485 | 0/485 |
+| 30–60° | 158/546 | 1/546 | 138/559 | 1/559 |
+| 60–90° | 51/625 | 111/625 | 56/662 | 93/662 |
+| 90–120° | 3/686 | 606/686 | 2/658 | 585/658 |
+| 120–150° | 0/679 | 679/679 | 0/664 | 664/664 |
+| 150–180° | 0/706 | 706/706 | 0/701 | 701/701 |
+
+The offset and command add as vectors. Their resultant at 48 ranges
+from 77 to 173 × 10⁻⁶. This gives a reason to audit directional support:
+an empty kept set is **not** a zero error rate. A group difference need
+not persist within a direction stratum.
+
+### Exploratory complementarity, not sign selection
+
+Separately start from **all 4,096 IDs**, with no prior single, target
+answer or angle requirement. For each sign check just the measured
+blank at 36 and that sign's fresh blank at 48. Keep the same witness
+and site gates. Count availability first, then inspect target answers.
+These are not the registered at-risk populations: one additional +b
+path qualifies despite an earlier split.
+
+| Signs with both blanks retained | IDs | Forward two | Reverse two |
+| --- | ---: | ---: | ---: |
+| +b only | 1,970 | 1,126 | 1,129 |
+| −b only | 1,910 | 1,110 | 1,130 |
+| Both | 134 | 35 on both; 97 disagree | 25 on both; 109 disagree |
+| Neither | 82 | unavailable | unavailable |
+
+The 60–120° band relative to +b contained all 82 cases with neither
+sign available and 132 of the 134 cases with both available. Exactly
+one sign was available on 3,880/4,096 (94.73%). On those unique reads
+the single never split, no interval failed, and 2,236 forward and
+2,259 reverse pairs required two. On the 134 with both signs available,
+two forward pairs and no reverse pair were unresolved on both signs.
+Counting a success whenever either sign finds two would exploit the
+outcome. Neither a sign router nor a new threshold is adopted. The signs
+share noise and measure different commands: availability of the opposite
+command cannot recover a missing answer at the requested command.
+
+These observations motivate a separately registered test, with blank
+decisions locked before the target answers. Keep both/neither visible,
+include the cost of both command reads, and test independent blank noise.
+No extra cohorts were drawn.
+
 ## Research reuse and evidence
 
 The internal [counting component](../scripts/p4_noise_renewal/reliability.py)

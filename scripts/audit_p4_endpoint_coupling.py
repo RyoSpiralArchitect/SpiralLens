@@ -2,13 +2,15 @@
 
 The target arm supplies all three nonzero fixtures. Only the blank decision
 is swapped. A crossed blank also changes its background measurements; this
-is NOT an intervention on any single channel. No forecast or adoption test.
+is NOT an intervention on any single channel. Separately count direction
+and two-sign availability on the fresh arm. No forecast or adoption test.
 """
 
 from collections import Counter
 import gzip
 from hashlib import sha256
 import json
+from math import acos, degrees, hypot
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parents[1] / "docs/data/p4_noise_renewal"
@@ -80,16 +82,85 @@ def _count(groups, arms, side, out):
                     c.update(obs)
 
 
+def _angular_counts(p, e, bands, availability):
+    """Stratify after scoring. Never use angle or target truth to choose a sign."""
+    dx, dy = e["offset"]
+    eligible = []
+    sector = {}
+    for side in ("plus", "minus"):
+        block = {
+            r["fixture"]: r for r in e["arms"]["fresh"]["rows"] if r["state"] == side
+        }
+        z = block["zero"]
+        bx, by = z["bx"], z["by"]
+        cosine = (dx * bx + dy * by) / (hypot(dx, dy) * hypot(bx, by))
+        angle = degrees(acos(max(-1, min(1, cosine))))
+        lo = min(5, int(angle / 30)) * 30
+        sector[side] = lo
+        row = bands[side][str(lo)]
+        row["all"] += 1
+        prior = p["groups"][side]
+        kept = prior["group"] == "retained" and z["status"] == "zero_not_excluded"
+        # All-cohort availability depends on controls only. No history of the
+        # target, geometric truth, or answer at 48 determines this set.
+        if kept:
+            eligible.append((side, block))
+        if prior["history"] != "at_risk":
+            continue
+        row["risk"] += 1
+        row["failed36"] += prior["group"] == "failed"
+        obs = _outcomes(block)
+        row["new_split"] += obs["split"]
+        if kept:
+            row["kept"] += 1
+            row["forward_two"] += obs["forward_two"]
+            row["reverse_two"] += obs["reverse_two"]
+
+    category = (
+        eligible[0][0] if len(eligible) == 1 else "both" if eligible else "neither"
+    )
+    a = availability[category]
+    a["n"] += 1
+    a[f"plus_angle_from_{sector['plus']}"] += 1
+    if not eligible:
+        return
+    answers = [_outcomes(block) for _, block in eligible]
+    a["any_split"] += any(v["split"] for v in answers)
+    a["any_interval_failure"] += any(v["interval_failure"] for v in answers)
+    for key in ("forward_two", "reverse_two"):
+        a[key + "_all"] += all(v[key] for v in answers)
+        a[key + "_any"] += any(v[key] for v in answers)
+
+
 def audit():
     prefix = _rows(BASE / "pilot" / "forecasts.jsonl.gz", PREFIX_SHA)
     endpoints = _rows(BASE / "evaluation" / "cohorts.jsonl.gz", ENDPOINT_SHA)
     out = {}
+    fields = (
+        "all",
+        "risk",
+        "failed36",
+        "new_split",
+        "kept",
+        "forward_two",
+        "reverse_two",
+    )
+    bands = {
+        side: {str(lo): Counter(dict.fromkeys(fields, 0)) for lo in range(0, 180, 30)}
+        for side in ("plus", "minus")
+    }
+    sectors = [f"plus_angle_from_{i}" for i in range(0, 180, 30)]
+    availability = {
+        k: Counter(dict.fromkeys(sectors, 0))
+        for k in ("neither", "plus", "minus", "both")
+    }
     for i, p, e in zip(range(24100, 28196), prefix, endpoints, strict=True):
         if p["cohort"] != i or e["cohort"] != i:
             raise ValueError("expected the original cohort pairing")
         for side in ("plus", "minus"):
             _count(p["groups"], e["arms"], side, out)
-    return out
+        _angular_counts(p, e, bands, availability)
+    return {"swap": out, "angle_lower_deg": bands, "available_signs": availability}
 
 
 if __name__ == "__main__":

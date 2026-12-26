@@ -8,6 +8,7 @@ from math import cos, isclose, pi, sin
 from pathlib import Path
 import sys
 
+import pytest
 from scipy.stats import binom, binomtest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -268,8 +269,13 @@ def test_published_receipts_and_retally():
         assert not report["envelope"]["prior_split"]["passed"]
 
 
-def test_exploratory_blank_swap_is_not_an_acquisition():
-    counts = coupling.audit()
+@pytest.fixture(scope="module")
+def diagnostic():
+    return coupling.audit()
+
+
+def test_exploratory_blank_swap_is_not_an_acquisition(diagnostic):
+    counts = diagnostic["swap"]
     for key, expected in {
         "plus/fresh/prior_retained": (2401, 2103, 2202, 11),
         "minus/fresh/prior_retained": (2338, 2044, 2157, 16),
@@ -287,3 +293,67 @@ def test_exploratory_blank_swap_is_not_an_acquisition():
         extra = counts[f"{side}/fresh/prior_failed"]["same"]
         assert extra["interval_failure"] == extra["split"] == 0
         assert (extra["kept"], extra["forward_two"], extra["reverse_two"]) == (n, f, r)
+
+
+def test_exploratory_support_and_control_only_availability(diagnostic):
+    result = diagnostic
+    for side, risk, kept, split in (
+        (
+            "plus",
+            (487, 546, 625, 686, 679, 706),
+            (0, 1, 111, 606, 679, 706),
+            (219, 158, 51, 3, 0, 0),
+        ),
+        (
+            "minus",
+            (485, 559, 662, 658, 664, 701),
+            (0, 1, 93, 585, 664, 701),
+            (222, 138, 56, 2, 0, 0),
+        ),
+    ):
+        bands = [result["angle_lower_deg"][side][str(i)] for i in range(0, 180, 30)]
+        assert sum(b["all"] for b in bands) == 4096
+        for field, expected in (("risk", risk), ("kept", kept), ("new_split", split)):
+            assert tuple(b[field] for b in bands) == expected
+    # Independent inventory from the two blank observations alone, including
+    # paths previously split. No history category or geometric input.
+    flags = Counter()
+    with (
+        gzip.open(PILOT / "forecasts.jsonl.gz", "rt") as src,
+        gzip.open(EVAL / "cohorts.jsonl.gz", "rt") as dst,
+    ):
+        for p, e in zip(map(json.loads, src), map(json.loads, dst), strict=True):
+            assert p["cohort"] == e["cohort"]
+            signs = []
+            for side in ("plus", "minus"):
+                first = p["history"][-1]["states"][side]
+                rows = _block(e, "fresh", side)
+                margins = rows["zero"]["zero_diagnostic"]["coefficient_margins"]
+                assert first["external_ok"] and first["site_ok"]
+                assert (min(margins) >= 0) == (rows["zero"]["status"] == ZERO)
+                if first["zero"] == ZERO and min(margins) >= 0:
+                    signs.append(side)
+            flags[tuple(signs)] += 1
+    assert flags == {(): 82, ("plus",): 1970, ("minus",): 1910, ("plus", "minus"): 134}
+    a = result["available_signs"]
+    for key, expected in {
+        "plus": (0, 0, 40, 546, 678, 706),
+        "minus": (701, 663, 514, 32, 0, 0),
+        "both": (0, 1, 71, 61, 1, 0),
+        "neither": (0, 0, 34, 48, 0, 0),
+    }.items():
+        assert (
+            tuple(a[key][f"plus_angle_from_{i}"] for i in range(0, 180, 30)) == expected
+        )
+    for label, n in (("neither", 82), ("plus", 1970), ("minus", 1910), ("both", 134)):
+        assert a[label]["n"] == n
+        if label != "neither":
+            assert a[label]["any_interval_failure"] == a[label]["any_split"] == 0
+    for k, plus, minus, both, either in (
+        ("forward_two", 1126, 1110, 35, 132),
+        ("reverse_two", 1129, 1130, 25, 134),
+    ):
+        assert a["plus"][k + "_all"] == a["plus"][k + "_any"] == plus
+        assert a["minus"][k + "_all"] == a["minus"][k + "_any"] == minus
+        assert a["both"][k + "_all"] == both
+        assert a["both"][k + "_any"] == either
