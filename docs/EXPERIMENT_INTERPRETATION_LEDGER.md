@@ -2741,6 +2741,18 @@ gains, three correct losses and 12 unchanged outcomes. The paired rule
 was **not_supported**. No change to zero qualification, sign thresholds,
 scientific authority or model gates.
 
+### 3.62 Matched versus redrawn background (2026-12-26)
+
+The [registration](P4_ZERO_PERSISTENCE_PLAN.md) at `5b23a9a` preceded
+source freeze `5b27a7d`, pilot seal `619b292` and [evaluation](P4_ZERO_PERSISTENCE_RESULTS.md)
+at `f79d673`. In 1,024 new synthetic cohorts, the first tested radius
+with a sustained excess of warning hits was 9 × 10⁻⁶ (71 versus 37 hits
+on 289 warnings). The matched screen there prevented 19 wrong calls but
+withheld 62 correct ones. Adoption **not_supported** at every radius.
+Nesting of single false splits inside zero failures was an exploratory
+recount only. Neither observation establishes real-model persistence
+or changes any gate, reader threshold or scientific authority.
+
 ## 4. Summary reclassification
 
 | Existing object | Retained classification | Explicitly not |

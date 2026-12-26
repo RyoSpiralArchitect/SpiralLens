@@ -1102,6 +1102,16 @@ cannot see the fresh evaluation noise. A separate future design could
 compare a persistent cohort-level background error with an equal-scale
 error redrawn between stages, keeping the observed zero requirement intact.
 
+### When the background displacement persists (2026-12-26)
+
+The [two-slot crossover](P4_ZERO_PERSISTENCE_RESULTS.md) found an advantage
+for matched blank forecasts from 9 × 10⁻⁶ through the largest tested offset.
+It did not justify adopting the screen. On the forward +b grid, zero failed
+at a lower radius for 373 of the 382 paths with a false split, but 617 more
+paths lost zero without ever splitting. Test whether the ordering survives
+independent measurement noise across radii before treating it as a warning
+of spurious splitting. This ordering was exploratory, not a time forecast.
+
 ## 4. What “library” means
 
 SpiralLens is not considered a library merely because it is installable.

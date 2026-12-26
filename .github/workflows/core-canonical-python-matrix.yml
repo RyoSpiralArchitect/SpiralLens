@@ -97,6 +97,9 @@ jobs:
       - name: Verify independent zero and both4 pilots were sealed before evaluation
         run: python -I -B .github/scripts/check_p4_blind_direction_sources.py --zero-survival
 
+      - name: Verify the two blank slots and both halves of the persistence crossover
+        run: python -I -B .github/scripts/check_p4_blind_direction_sources.py --zero-persistence
+
       - name: Build and inspect the direct wheel
         env:
           EXPECTED_PYTHON: ${{ matrix.python }}
@@ -494,6 +497,12 @@ jobs:
           eecd68d74dba9b8c4cca38bffbb163bc6eb1e215c531934c96654ad389edeb71 scripts/p4_zero_survival/panel.py
           b6d188c555182ca727ab2c81473ec00df438aac51416e6d80ade93936779d6c3 tests/test_p4_zero_survival.py
           7470f4f0723bb72afea1f2b843dd714aa5367ffd29959bc968188b0a3fe501eb tests/test_p4_zero_survival_published.py
+          c880e32f0e7905f6f434c775312fd2566d62b47e6cc1359bae3189588c2fa6d9 docs/P4_ZERO_PERSISTENCE_PLAN.md
+          db56f2fb2cea87e6ba7a7891b3718ebd1ae46ccf13bd0a4f913838a797101507 scripts/p4_zero_persistence/acquire.py
+          5ad2351ea4b7080fa12462de492ef397a70f18a4ee98173551857b6b18ca114e scripts/p4_zero_persistence/analysis.py
+          1cada9da9fb2784159d744056ee50853b8ac289744dbf1f041a3a5985f0d6514 scripts/p4_zero_persistence/panel.py
+          261e5ec59b66603cb03b1032d18447e6094f28b67db7700ebc626282b5827f98 tests/test_p4_zero_persistence.py
+          4798eaa8d2927038e1d4fca8341af66e8fc24ae007e973652d1be507cf745106 tests/test_p4_zero_persistence_published.py
           EOF
           source_library_tests=()
           neutral_library_tests=()
