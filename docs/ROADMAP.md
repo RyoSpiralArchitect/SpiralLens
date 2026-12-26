@@ -1121,21 +1121,24 @@ prior and same-read blank met the conditional development limits, at the
 cost of withholding 43.60% / 45.19% of at-risk paths. This is a reference
 point for a research instrument, not LIB-L0 admission.
 
-Before extending the result, separate the blank's subject noise from
-its reference, witness, diagonal and off noise. Compare shared versus
-independent subject and background draws in a paired 2 × 2 with fixed
-direction, history and thresholds. Include all-cohort yield separately
-from first-split risk. The archive swap was exploratory and changed both
-noise sources at once. Report directional support, not just pooled
-coverage: the live check kept just one at-risk path per sign below 60°.
-An exploratory count found exactly one usable sign by blank checks alone
-on 3,880/4,096 cohorts. A future test should lock this decision before
-target reads and withhold both/neither; the opposite sign is not a
-substitute for a specified command. Test resolution separately from
-coverage: every live-kept true single still admits 0.16 in its reported
-separation interval. Future validation needs a predeclared width or
-alternative-spacing exclusion target alongside the false-split cap.
-No follow-up panel is registered or acquired here.
+The [paired 2 × 2](P4_BLANK_FACTORIAL_RESULTS.md) separated subject
+from background noise on 8,192 new IDs. All couplings met both signs'
+aggregate limits, even with a fully independent live blank. The primary
+increase test for independent subject noise alone was not supported.
+The 60–90° band still contained 11/201 and 12/216 false splits among
+fully independent passes. Choosing the unique available command was
+a separate all-ID diagnostic: 7,740 reads, 452 abstentions, six splits.
+It costs twice the signed blank checks and cannot replace a fixed command.
+
+Next candidate, not registered: keep the target, gates, 36 history, and
+thresholds fixed. Test a second independent blank at the same signed 48
+on fresh IDs, recording which first-pass errors it removes and which
+joint pair detections it costs. Report 60–90° support as well as the full
+mixture; never supply true angle to a screening rule. Predeclare the
+sparse-band denominator and loss budget before deciding whether this
+offers enough support. Separately, spacing resolution still needs varied
+injections and a width or exclusion target: retained single intervals
+continue to admit .16. No policy or follow-up run is authorized here.
 
 ## 4. What “library” means
 

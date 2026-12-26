@@ -1144,6 +1144,13 @@ Checking the blank again in the same 48 read met the provisional limits
 for both signs, keeping 56.40% / 54.81% of at-risk paths. This is one
 synthetic stress with common noise across fixtures, not a library guarantee.
 
+In the [paired 2 × 2 blank study](docs/P4_BLANK_FACTORIAL_RESULTS.md)
+even a fully independent 48 blank met the aggregate limits on 8,192
+new synthetic IDs. Direction mattered: among its 60–90° passes, the
+single split in 11/201 (+b) and 12/216 (−b). Changing only subject
+noise did not establish an increase at the registered cutoff. No
+directional guarantee, sign selection policy or spacing resolution follows.
+
 ## Development install
 
 Create one virtual environment inside each worktree. Do not reuse an editable
