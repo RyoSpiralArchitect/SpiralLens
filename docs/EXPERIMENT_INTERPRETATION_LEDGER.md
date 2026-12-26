@@ -2753,6 +2753,18 @@ Nesting of single false splits inside zero failures was an exploratory
 recount only. Neither observation establishes real-model persistence
 or changes any gate, reader threshold or scientific authority.
 
+### 3.63 Same direction, renewed measurement noise (2026-12-26)
+
+[Registration](P4_NOISE_RENEWAL_PLAN.md) `6c31b99` preceded frozen source
+`d9200fa`, the through-36 seal `99401c4` and [evaluation](P4_NOISE_RENEWAL_RESULTS.md)
+`4de22be`. On 4,096 new synthetic cohorts the primary gap persisted:
++28.38 points carried and +29.18 fresh. Prior-only reliability **not met**;
+prior plus same-read blank **met** the provisional limits on both signs.
+The conditional result concerns paths with a known single retained through
+36. Swapping the endpoint blank between arms after opening the outcomes
+produced errors and is exploratory only. No model, sign-rule, public API,
+gate or scientific authority change.
+
 ## 4. Summary reclassification
 
 | Existing object | Retained classification | Explicitly not |
