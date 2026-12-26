@@ -357,3 +357,29 @@ def test_exploratory_support_and_control_only_availability(diagnostic):
         assert a["minus"][k + "_all"] == a["minus"][k + "_any"] == minus
         assert a["both"][k + "_all"] == both
         assert a["both"][k + "_any"] == either
+
+
+def test_exploratory_resolution_does_not_confuse_coverage_with_precision(diagnostic):
+    for side, n, expected in (
+        ("plus", 2103, ((1212, 978, 0.1527436), (1212, 959, 0.1537439))),
+        ("minus", 2044, ((1191, 927, 0.1532068), (1206, 955, 0.1534037))),
+    ):
+        observed = diagnostic["fresh_live_resolution"][side]
+        single = observed["double"]
+        assert single["two_required"] == {"n": 0}
+        assert single["kept"]["n"] == single["kept"]["contains"]["0.0"] == n
+        assert single["kept"]["contains"]["0.16"] == n
+        assert single["kept"]["minimum_upper"] > 0.16
+        for fixture, (two, inside, width) in zip(
+            ("pair-d160", "reverse-d160"), expected, strict=True
+        ):
+            assert observed[fixture]["kept"]["n"] == n
+            hit = observed[fixture]["two_required"]
+            assert hit["n"] == two
+            assert hit["contains"] == {
+                "0.0": 0,
+                "0.12": inside,
+                "0.16": two,
+                "0.2": two,
+            }
+            assert isclose(hit["width_median"], width, abs_tol=5e-8)

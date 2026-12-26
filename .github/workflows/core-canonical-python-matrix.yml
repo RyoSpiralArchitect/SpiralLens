@@ -512,8 +512,8 @@ jobs:
           41e340507ee15b17f1ca76cce6e21429b0461600ac4d7442d1e7f348a373a149 scripts/p4_noise_renewal/panel.py
           76b8c9f6a4238feaa702147d7d608ab979b918984301623ea97b60b80bccff6e scripts/p4_noise_renewal/reliability.py
           60da1e4d68f2066af1a99347b07defcd87dae82a288545f7ac877df305587a4e tests/test_p4_noise_renewal.py
-          2d9842eb04d238e8a271bb79af8dd1e7c2cb8476c97f3388f34c351a69b978ef scripts/audit_p4_endpoint_coupling.py
-          041726f977a31f81dc11022f237e830b6249c429bd25e067e15b9b45e45bf703 tests/test_p4_noise_renewal_published.py
+          78f1b510c5a89c0acd8d4c2ce490ad865c7d35edea1b6783eb3dc9971c722da4 scripts/audit_p4_endpoint_coupling.py
+          0826548f376f029c9a51209724720c399b5beae0eb6583002d89de9f3602c1d9 tests/test_p4_noise_renewal_published.py
           EOF
           source_library_tests=()
           neutral_library_tests=()

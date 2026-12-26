@@ -226,6 +226,32 @@ decisions locked before the target answers. Keep both/neither visible,
 include the cost of both command reads, and test independent blank noise.
 No extra cohorts were drawn.
 
+### Exploratory resolution: what does a covered interval exclude?
+
+Return to the registered **at-risk, live-kept, fresh** subsets (no sign
+selection). On true singles all 2,103 (+b) and 2,044 (−b) reported
+separation intervals contain **both 0 and 0.16**. The smallest upper
+endpoint is 0.1824 and 0.1822 respectively. A retained single is not a
+positive identification of one center: even the injected pair spacing
+cannot be ruled out using that interval alone.
+
+On true pairs of separation 0.16, restrict this width diagnostic to the
+two-required answers. Width means upper minus lower for each pair.
+
+| Sign / orientation | Two required | Median midpoint radius | Median separation width | Also includes 0.12 | Also includes 0.20 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| +b forward | 1,212 | 0.00271 | 0.15274 | 978 | 1,212 |
+| +b reverse | 1,212 | 0.00271 | 0.15374 | 959 | 1,212 |
+| −b forward | 1,191 | 0.00270 | 0.15321 | 927 | 1,191 |
+| −b reverse | 1,206 | 0.00270 | 0.15340 | 955 | 1,206 |
+
+The two comparison distances are **ruler marks**, not additional
+injections or a test of accuracy at those spacings. An interval containing
+a value does not imply that every other constraint permits it. The result
+supports an asymmetric readout (sometimes excluding zero), not a precise
+distance estimate or a binary one-versus-two classifier. Do not equate
+the midpoint radius with uncertainty in each center separately.
+
 ## Research reuse and evidence
 
 The internal [counting component](../scripts/p4_noise_renewal/reliability.py)

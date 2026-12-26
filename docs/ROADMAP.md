@@ -1131,8 +1131,11 @@ coverage: the live check kept just one at-risk path per sign below 60°.
 An exploratory count found exactly one usable sign by blank checks alone
 on 3,880/4,096 cohorts. A future test should lock this decision before
 target reads and withhold both/neither; the opposite sign is not a
-substitute for a specified command. No follow-up panel is registered
-or acquired here.
+substitute for a specified command. Test resolution separately from
+coverage: every live-kept true single still admits 0.16 in its reported
+separation interval. Future validation needs a predeclared width or
+alternative-spacing exclusion target alongside the false-split cap.
+No follow-up panel is registered or acquired here.
 
 ## 4. What “library” means
 

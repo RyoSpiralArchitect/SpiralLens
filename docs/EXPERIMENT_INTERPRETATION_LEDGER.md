@@ -2762,9 +2762,11 @@ or changes any gate, reader threshold or scientific authority.
 prior plus same-read blank **met** the provisional limits on both signs.
 The conditional result concerns paths with a known single retained through
 36. Swapping the endpoint blank between arms after opening the outcomes
-produced errors. This swap, the direction strata and the all-cohort
-two-sign availability recount are exploratory only. No model, sign-rule,
-public API, gate or scientific authority change.
+produced errors. This swap, direction strata, all-cohort two-sign
+availability and interval widths are exploratory only. Every live-kept
+single interval contains both zero and 0.16: no positive identification
+of one center. No model, sign-rule, public API, gate or scientific
+authority change.
 
 ## 4. Summary reclassification
 

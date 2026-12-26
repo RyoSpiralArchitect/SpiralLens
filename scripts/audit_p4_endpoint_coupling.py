@@ -12,6 +12,7 @@ from hashlib import sha256
 import json
 from math import acos, degrees, hypot
 from pathlib import Path
+from statistics import median
 
 BASE = Path(__file__).resolve().parents[1] / "docs/data/p4_noise_renewal"
 PREFIX_SHA = "c63eb12232d49454bd1d2b3e71de02c4b8aef7b992542860d59c8b89c5475df7"
@@ -82,7 +83,7 @@ def _count(groups, arms, side, out):
                     c.update(obs)
 
 
-def _angular_counts(p, e, bands, availability):
+def _angular_counts(p, e, bands, availability, intervals):
     """Stratify after scoring. Never use angle or target truth to choose a sign."""
     dx, dy = e["offset"]
     eligible = []
@@ -115,6 +116,11 @@ def _angular_counts(p, e, bands, availability):
             row["kept"] += 1
             row["forward_two"] += obs["forward_two"]
             row["reverse_two"] += obs["reverse_two"]
+            for fixture in ("double", "pair-d160", "reverse-d160"):
+                r = block[fixture]
+                intervals[side][fixture].append(
+                    (r["lower"], r["upper"], r["center_radius"])
+                )
 
     category = (
         eligible[0][0] if len(eligible) == 1 else "both" if eligible else "neither"
@@ -132,10 +138,40 @@ def _angular_counts(p, e, bands, availability):
         a[key + "_any"] += any(v[key] for v in answers)
 
 
+def _resolution(intervals):
+    """Compatibility with a reported distance interval, not a refit or a new injection."""
+
+    def stats(rows):
+        if not rows:
+            return {"n": 0}
+        return {
+            "n": len(rows),
+            "width_median": median(hi - lo for lo, hi, _ in rows),
+            "midpoint_radius_median": median(radius for _, _, radius in rows),
+            "minimum_upper": min(hi for _, hi, _ in rows),
+            "contains": {
+                str(d): sum(lo <= d <= hi for lo, hi, _ in rows)
+                for d in (0.0, 0.12, 0.16, 0.20)
+            },
+        }
+
+    return {
+        fixture: {
+            "kept": stats(rows),
+            "two_required": stats([row for row in rows if row[0] > 0]),
+        }
+        for fixture, rows in intervals.items()
+    }
+
+
 def audit():
     prefix = _rows(BASE / "pilot" / "forecasts.jsonl.gz", PREFIX_SHA)
     endpoints = _rows(BASE / "evaluation" / "cohorts.jsonl.gz", ENDPOINT_SHA)
     out = {}
+    intervals = {
+        s: {f: [] for f in ("double", "pair-d160", "reverse-d160")}
+        for s in ("plus", "minus")
+    }
     fields = (
         "all",
         "risk",
@@ -159,8 +195,15 @@ def audit():
             raise ValueError("expected the original cohort pairing")
         for side in ("plus", "minus"):
             _count(p["groups"], e["arms"], side, out)
-        _angular_counts(p, e, bands, availability)
-    return {"swap": out, "angle_lower_deg": bands, "available_signs": availability}
+        _angular_counts(p, e, bands, availability, intervals)
+    return {
+        "swap": out,
+        "angle_lower_deg": bands,
+        "available_signs": availability,
+        "fresh_live_resolution": {
+            s: _resolution(rows) for s, rows in intervals.items()
+        },
+    }
 
 
 if __name__ == "__main__":
